@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# 无需收录的私有页面
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /orders.html
+Disallow: /messages.html
+Disallow: /login.html
+Disallow: /404.html
+
+Sitemap: https://your-domain.com/sitemap.xml

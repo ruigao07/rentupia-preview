@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+    <title>RENTUPIA · 万物皆可租</title>
+    <meta name="description" content="Rentupia 万物皆可租 —— 高端租赁平台。出行载具、奢侈品、服装首饰、数码设备、功能场地与问卷数据，按天租用、押金可退。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RENTUPIA">
+    <meta property="og:title" content="RENTUPIA · 万物皆可租">
+    <meta property="og:description" content="Rentupia 万物皆可租 —— 高端租赁平台。出行载具、奢侈品、服装首饰、数码设备、功能场地与问卷数据，按天租用、押金可退。">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- @site-meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F5F7">
+    <style>
+      /* 苹果风背景：浅灰底 + 三处柔和光晕，固定在视口 */
+      body.home {
+        min-height: 100vh;
+        background:
+          radial-gradient(1200px 620px at 12% -12%, rgba(206, 232, 255, .85), transparent 62%),
+          radial-gradient(900px 520px at 88% -6%, rgba(255, 224, 240, .6), transparent 58%),
+          radial-gradient(900px 620px at 50% 112%, rgba(222, 255, 240, .62), transparent 62%),
+          linear-gradient(180deg, #F8FAFC 0%, #EEF1F6 100%);
+        background-attachment: fixed;
+        padding-bottom: 80px;
+      }
+
+      /* 玻璃质感按键 / 输入框 */
+      body.home button,
+      body.home input {
+        -webkit-backdrop-filter: blur(18px) saturate(180%);
+        backdrop-filter: blur(18px) saturate(180%);
+        background: rgba(255, 255, 255, .58);
+        border: 1px solid rgba(255, 255, 255, .78);
+        border-radius: 12px;
+        color: #1D1D1F;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, .95),
+          inset 0 -1px 0 rgba(16, 32, 64, .04),
+          0 8px 24px rgba(16, 32, 64, .09);
+        transition: background 200ms ease, box-shadow 200ms ease,
+                    transform 200ms cubic-bezier(.16, 1, .3, 1);
+      }
+
+      body.home button:hover {
+        background: rgba(255, 255, 255, .82);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, .95),
+          0 12px 30px rgba(16, 32, 64, .12);
+        transform: translateY(-1px);
+      }
+
+      body.home button:active { transform: scale(.97); }
+
+      body.home button:focus-visible,
+      body.home input:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3.5px rgba(0, 113, 227, .22), 0 8px 24px rgba(16, 32, 64, .1);
+      }
+
+      /* 左侧四个图标：玻璃圆角方块 */
+      body.home .icon-btn {
+        width: 34px; height: 34px; border-radius: 11px;
+        display: grid; place-items: center; padding: 0;
+      }
+
+      /* 六个分类：玻璃胶囊 */
+      body.home #Ve, body.home #Bo, body.home #Cl,
+      body.home #De, body.home #Hs, body.home #Dt {
+        border-radius: 999px;
+        padding: 10px 24px;
+        font-size: .9rem;
+        letter-spacing: .01em;
+        font-weight: 500;
+      }
+
+      /* 搜索框与 Search 按钮：更宽的胶囊 */
+      body.home #kw {
+        min-width: 380px; height: 44px; padding: 0 20px;
+        border-radius: 999px; font-size: .95rem;
+      }
+      body.home #kw::placeholder { color: #86868B; }
+      body.home #se {
+        height: 44px; width: 116px; border-radius: 999px;
+        font-weight: 500; letter-spacing: .01em;
+        background: rgba(0, 113, 227, .9);
+        border-color: rgba(0, 113, 227, .9);
+        color: #FFFFFF;
+      }
+      body.home #se:hover { background: rgba(0, 105, 210, .96); }
+
+      /* 首页字标：粗重压缩字 + 苹果蓝光晕 */
+      /* 绝对定位覆盖在顶部，不占据流式空间，其他元素位置保持不变 */
+      body.home .home-hero {
+        position: absolute; top: clamp(12px, 2.5vh, 26px); left: 50%; transform: translateX(-50%);
+        display: flex; flex-direction: column; align-items: center;
+        gap: 6px; padding: 0 16px; pointer-events: none; z-index: 1;
+      }
+      body.home .home-hero::before {
+        content: '';
+        position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+        width: min(720px, 92vw); height: 300px;
+        background: radial-gradient(closest-side, rgba(0, 113, 227, .26), rgba(0, 113, 227, 0) 74%);
+        filter: blur(8px);
+        pointer-events: none;
+      }
+      body.home .home-hero-mark {
+        position: relative; width: 34px; height: 34px; opacity: .92;
+      }
+      body.home .home-hero-word {
+        position: relative; margin: 0;
+        font-family: 'Impact', 'Haettenschweiler', 'Arial Black', 'Franklin Gothic Heavy', var(--font-sans);
+        font-size: clamp(42px, 7vw, 88px);
+        font-weight: 900; line-height: .9;
+        letter-spacing: .015em; text-transform: uppercase;
+        color: #1D1D1F;
+        transform: scaleY(1.05);
+      }
+      body.home .home-hero-word i {
+        font-style: normal;
+        background: linear-gradient(180deg, #0071E3 0%, #0A84FF 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      @media (max-width: 640px) {
+        body.home #kw { min-width: 240px; }
+      }
+      @media (max-width: 700px) {
+        body.home { background-attachment: scroll; }
+      }
+    </style>
+</head>
+<body class="home">
+    <header class="home-hero">
+        <h1 class="home-hero-word"><span class="rent">RENT</span>U<i>PIA</i></h1>
+    </header>
+    <div style="height: 20px;"></div>
+    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-left: 10px;">
+        <button type="button" id="pd" class="icon-btn" aria-label="打开分类菜单" title="打开分类菜单" aria-expanded="false">
+            <svg width="12" height="12" viewBox="0 0 512 512" aria-hidden="true"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path></svg>
+        </button>
+        <button type="button" id="chatBtn" class="icon-btn" aria-label="与租主对话" title="与租主对话">
+            <svg width="15" height="15" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 448c141.4 0 256-93.1 256-208S397.4 32 256 32S0 125.1 0 240c0 45.1 17.7 86.8 47.7 120.9c-1.9 24.5-11.4 46.3-21.4 62.9c-5.5 9.2-11.1 16.6-15.2 21.6c-2.1 2.5-3.7 4.4-4.9 5.7c-.6 .6-1 1.1-1.3 1.4l-.3 .3 0 0 0 0 0 0 0 0c-4.6 4.6-5.9 11.4-3.4 17.4c2.5 6 8.3 9.9 14.8 9.9c28.7 0 57.6-8.9 81.6-19.3c22.9-10 42.4-21.9 54.3-30.6c31.8 11.5 67 17.9 104.1 17.9zM128 208a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm128 0a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm96 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"></path></svg>
+        </button>
+        <button type="button" id="userBtn" class="icon-btn" aria-label="我的账户与订单" title="我的账户与订单">
+            <svg width="13" height="13" viewBox="0 0 448 512" aria-hidden="true"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"></path></svg>
+        </button>
+        <button type="button" id="helpBtn" class="icon-btn" aria-label="联系客服" title="联系客服">
+            <svg width="15" height="15" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM169.8 165.3c7.9-22.3 29.1-37.3 52.8-37.3h58.3c34.9 0 63.1 28.3 63.1 63.1c0 22.6-12.1 43.5-31.7 54.8L280 264.4c-.2 13-10.9 23.6-24 23.6c-13.3 0-24-10.7-24-24V250.5c0-8.6 4.6-16.5 12.1-20.8l44.3-25.4c4.7-2.7 7.6-7.7 7.6-13.1c0-8.4-6.8-15.1-15.1-15.1H222.6c-3.4 0-6.4 2.1-7.5 5.3l-.4 1.2c-4.4 12.5-18.2 19-30.6 14.6s-19-18.2-14.6-30.6l.4-1.2zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"></path></svg>
+        </button>
+    </div>
+    <!-- display: flex; justify-content: center;是必要的居中对齐条件 
+     gap: 10px;是间距flex-wrap: wrap;控制是否换行 -->
+    <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+        <button type="button" id="Ve">出行载具</button>
+        <!--  placeholder要放在里面 -->
+        <button type="button" id="Bo">奢侈品</button>
+        <button type="button" id="Cl">服装首饰</button>
+        <button type="button" id="De">数码设备</button>
+        <button type="button" id="Hs">功能场地</button>
+        <button type="button" id="Dt">问卷数据</button>
+    </div>
+
+    <div style="height: 60px;"></div>
+    <form id="homeSearch" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+        <input type="text" id="kw" placeholder="想租点什么？">
+        <button id="se">搜索</button>
+    </form>
+    
+    <script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/app.js"></script>
+    <script>
+        // 搜索：点按钮或在输入框内回车都能跳转，避免回车触发原生表单刷新
+        function goSearch(e){
+            if(e) e.preventDefault();
+            var kw=document.getElementById("kw").value.trim();
+            window.location.href="search.html"+(kw?("?q="+encodeURIComponent(kw)):"");
+        }
+        document.getElementById("homeSearch").addEventListener("submit",goSearch);
+        // 下拉三角：鼠标靠近即展开，展开后常驻；点 ✕ / 点外部 / Esc 才关闭
+        var pd=document.getElementById("pd");
+        RT.bindDeptHover(pd);
+        pd.addEventListener("click",function(e){
+            e.preventDefault();
+            var wrap=document.getElementById("deptPanel");
+            if(wrap && !wrap.hidden){ RT.closeDept(); } else { RT.openDept(pd); }
+        })
+        // 聊天图标 → 左侧侧边栏（左列表 + 右聊天，双栏同时可见）
+        document.getElementById("chatBtn").addEventListener("click", function(){
+            RT.openChat();
+        })
+        // ? 图标 → 客服窗口（搜索框 + 常见疑问）
+        document.getElementById("helpBtn").addEventListener("click", function(){
+            RT.openHelp();
+        })
+        // 人图标 → 账户与购物情况（未登录先去登录）
+        document.getElementById("userBtn").addEventListener("click", function(){
+            window.location.href = RT.hasSession()
+                ? "orders.html"
+                : "login.html?next=" + encodeURIComponent("orders.html");
+        })
+        // 六个分类按钮：进入 search 页并按该分类过滤
+        var names={Ve:"Vehicle",Bo:"Luxury",Cl:"Cloths",De:"Devices",Hs:"House",Dt:"Data"};
+        ["Ve","Bo","Cl","De","Hs","Dt"].forEach(function(id){
+            document.getElementById(id).addEventListener("click",function(e){
+                window.location.href="search.html?category="+encodeURIComponent(names[id]);
+            })
+        })
+    </script>
+    
+
+
+
+</body></html>

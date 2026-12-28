@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="UTF-8">
+    <title>租赁顾问 · RENTUPIA</title>
+    <meta name="description" content="与 Rentupia 租赁顾问在线沟通，了解押金、配送与售后规则。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RENTUPIA">
+    <meta property="og:title" content="租赁顾问">
+    <meta property="og:description" content="与 Rentupia 租赁顾问在线沟通，了解押金、配送与售后规则。">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- @site-meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F5F7">
+</head>
+<body>
+<div id="nav"></div>
+
+<main class="page">
+  <div class="container">
+    <div class="page-head" style="padding-bottom: var(--space-6);">
+      <span class="eyebrow">Live Chat</span>
+      <h1>租赁顾问</h1>
+      <p class="desc">关于押金、档期、损坏赔付的任何问题，都可以在这里问。</p>
+    </div>
+
+    <div class="chat-quick" id="quickAsk" aria-label="常见问题"></div>
+
+    <div class="chat-window">
+      <div class="chat-log" id="log">
+        <div class="chat-msg them">您好，我是 Rentupia 租赁顾问。有什么可以帮您？</div>
+      </div>
+      <form class="chat-input" id="chatForm">
+        <input type="text" id="msg" placeholder="输入您的问题…" autocomplete="off" maxlength="500">
+        <button type="submit" class="btn btn-primary">发送</button>
+        <button type="button" class="btn btn-sm" id="clearChat" title="清空本地对话记录">清空</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div id="footer"></div>
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+const { $, renderNav, renderFooter, toast } = RT;
+renderNav('chat');
+renderFooter();
+
+const KEY = 'rt_chat';
+const log = $('#log');
+const GREETING = '您好，我是 Rentupia 租赁顾问。有什么可以帮您？';
+let waiting = false;
+let history = [];
+
+function scroll() { log.scrollTop = log.scrollHeight; }
+function addMsg(text, me, save) {
+  const el = document.createElement('div');
+  el.className = 'chat-msg ' + (me ? 'me' : 'them');
+  el.textContent = text;
+  log.appendChild(el);
+  scroll();
+  if (save) {
+    history.push({ me: !!me, text });
+    localStorage.setItem(KEY, JSON.stringify(history.slice(-80)));
+  }
+}
+
+function load() {
+  log.innerHTML = '';
+  addMsg(GREETING, false);
+  try { history = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { history = []; }
+  history.forEach((m) => addMsg(m.text, m.me));
+}
+
+// 简单关键词应答，便于演示咨询流程
+const REPLIES = [
+  { k: /押金|deposit/i, t: '押金会在归还并验收后 3 个工作日内原路退回，无需担心。' },
+  { k: /档期|时间|日期/i, t: '商品页可以直接选起止日期，提交后我们会核对档期并确认。' },
+  { k: /损坏|赔|坏/i, t: '正常使用磨损不扣押金；如有人为损坏，按维修成本从押金中扣除，并提供明细。' },
+  { k: /配送|送|快递/i, t: '市区内下单满 100 元免运费，当天 18:00 前下单可次日送达。' },
+];
+function reply(text) {
+  const hit = REPLIES.find((r) => r.k.test(text));
+  return hit ? hit.t : '收到，稍后会有顾问跟进您的问题。如需更快响应，可致电 400-000-0000。';
+}
+
+const QUICK = ['押金多久退回？', '可以改档期吗？', '配送范围是哪里？', '损坏怎么赔付？'];
+$('#quickAsk').innerHTML = QUICK.map((q) => `<button type="button" class="chip" data-q="${q}">${q}</button>`).join('');
+$('#quickAsk').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-q]');
+  if (b) send(b.dataset.q);
+});
+
+function setBusy(on) {
+  waiting = on;
+  $('#msg').disabled = on;
+  const btn = $('#chatForm button[type="submit"]');
+  if (btn) { btn.disabled = on; btn.textContent = on ? '发送中…' : '发送'; }
+  if (!on) $('#msg').focus();
+}
+
+function send(text) {
+  const body = String(text || '').trim();
+  if (!body || waiting) return;
+  addMsg(body, true, true);
+  $('#msg').value = '';
+  setBusy(true);
+
+  const typing = document.createElement('div');
+  typing.className = 'chat-msg them';
+  typing.textContent = '正在输入…';
+  typing.style.opacity = '.6';
+  log.appendChild(typing);
+  scroll();
+
+  setTimeout(() => {
+    typing.remove();
+    addMsg(reply(body), false, true);
+    setBusy(false);
+  }, 700);
+}
+
+$('#chatForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  send($('#msg').value);
+});
+
+$('#clearChat').addEventListener('click', () => {
+  if (!window.confirm('确定清空本机保存的对话记录？')) return;
+  localStorage.removeItem(KEY);
+  history = [];
+  load();
+  toast('对话已清空');
+});
+
+load();
+})();
+</script>
+</body>
+</html>

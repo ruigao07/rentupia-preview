@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>租赁清单 · RENTUPIA</title>
+    <meta name="description" content="查看租赁清单：调整起止日期、移除商品，确认租金与可退押金后进入结算。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RENTUPIA">
+    <meta property="og:title" content="租赁清单 · RENTUPIA">
+    <meta property="og:description" content="查看租赁清单：调整起止日期、移除商品，确认租金与可退押金后进入结算。">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- @site-meta -->
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F5F7">
+</head>
+<body>
+<div id="nav"></div>
+
+<main class="page">
+  <div class="container" style="padding-bottom:var(--section-md)">
+    <div class="page-head" data-animate>
+      <span class="eyebrow">Cart</span>
+      <h1>租赁清单</h1>
+      <p class="desc">调整每件好物的租期，租金与押金实时计算。</p>
+    </div>
+    <div id="cartView"></div>
+  </div>
+</main>
+
+<div id="footer"></div>
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/app.js"></script>
+<script>
+const { $, esc, fmt, daysBetween, todayStr, cart, toast, renderNav, renderFooter, observeReveals } = RT;
+renderNav('cart');
+renderFooter();
+
+function addDays(dateStr, n) {
+  const d = new Date(dateStr + 'T00:00:00');
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function render() {
+  const items = cart.all();
+  const host = $('#cartView');
+  if (!items.length) {
+    host.innerHTML = `
+      <div class="empty">
+        <span class="glyph">◆</span>
+        <p style="margin-bottom:var(--space-6)">清单还是空的，去挑几件心仪的好物吧</p>
+        <a class="btn btn-primary" href="search.html">浏览好物</a>
+      </div>`;
+    observeReveals();
+    return;
+  }
+
+  let rent = 0, deposit = 0;
+  const rows = items.map((it) => {
+    const days = Math.max(1, daysBetween(it.start, it.end));
+    const sub = days * it.daily_price;
+    rent += sub; deposit += it.deposit;
+    return `
+      <div class="cart-item" data-id="${Number(it.product_id)}" data-start="${esc(it.start)}" data-end="${esc(it.end)}">
+        <a href="product.html?id=${Number(it.product_id)}"><img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy"></a>
+        <div>
+          <div class="name">${esc(it.name)}</div>
+          <div class="dates">
+            <label class="small muted">起租 <input type="date" class="d-start" value="${esc(it.start)}" min="${todayStr(0)}"></label>
+            <label class="small muted">归还 <input type="date" class="d-end" value="${esc(it.end)}" min="${todayStr(1)}"></label>
+          </div>
+          <button class="remove">移除</button>
+        </div>
+        <div class="sub">
+          <div class="price">${fmt(sub)}</div>
+          <div class="days">${days} 天 · 押金 ${fmt(it.deposit)}</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  host.innerHTML = `
+    <div class="cart-layout">
+      <div data-animate>${rows}</div>
+      <div class="panel" data-animate="2" style="position:sticky;top:96px">
+        <h3 class="serif" style="margin-bottom:var(--space-4)">费用明细</h3>
+        <div class="summary-row"><span>租金合计</span><span>${fmt(rent)}</span></div>
+        <div class="summary-row"><span>押金合计（可退）</span><span>${fmt(deposit)}</span></div>
+        <div class="summary-row grand"><span>应付合计</span><b>${fmt(rent + deposit)}</b></div>
+        <p class="summary-note">押金由平台托管，归还验收后 24 小时内全额退回。</p>
+        <a class="btn btn-primary btn-lg btn-block" href="checkout.html">去结算</a>
+        <button type="button" class="btn btn-sm btn-block" id="clearCart" style="margin-top:var(--space-3)">清空清单</button>
+      </div>
+    </div>`;
+  observeReveals();
+
+  $('#clearCart').addEventListener('click', () => {
+    if (!window.confirm('确定清空整个租赁清单？')) return;
+    cart.clear();
+    toast('清单已清空');
+    render();
+  });
+
+  host.querySelectorAll('.cart-item').forEach((row) => {
+    const pid = Number(row.dataset.id);
+    const startInp = row.querySelector('.d-start');
+    const endInp = row.querySelector('.d-end');
+
+    row.querySelectorAll('input').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        let start = startInp.value;
+        let end = endInp.value;
+        if (!start || !end) return toast('请选择完整的起止日期', 'err');
+        // 归还日期不能早于起租，自动顺延到次日
+        if (daysBetween(start, end) < 1) {
+          end = addDays(start, 1);
+          endInp.value = end;
+          toast('归还日期已调整到起租次日');
+        }
+        const items2 = cart.all();
+        const it = items2.find(i => i.product_id === pid && i.start === row.dataset.start && i.end === row.dataset.end);
+        if (!it) return;
+        it.start = start;
+        it.end = end;
+        cart.save(items2);
+        render();
+      });
+    });
+
+    row.querySelector('.remove').addEventListener('click', () => {
+      cart.remove(pid, row.dataset.start, row.dataset.end);
+      toast('已移除');
+      render();
+    });
+  });
+}
+
+render();
+</script>
+</body>
+</html>

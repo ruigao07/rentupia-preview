@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商品详情 · RENTUPIA</title>
+    <meta name="description" content="查看商品详情、实时租金与押金，选择起止日期加入租赁清单，或联系租主确认档期。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RENTUPIA">
+    <meta property="og:title" content="商品详情 · RENTUPIA">
+    <meta property="og:description" content="查看商品详情、实时租金与押金，选择起止日期加入租赁清单，或联系租主确认档期。">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- @site-meta -->
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F5F7">
+<!-- 详情页整体缩小到原来的 80%（覆盖全站的 125%）；小屏恢复 100% 避免缩放溢出 -->
+<style>
+  html { zoom: .8; }
+  @media (max-width: 700px) { html { zoom: 1; } }
+</style>
+</head>
+<body class="detail-page">
+<div id="nav"></div>
+
+<main class="page">
+  <div class="container" style="padding-top:var(--space-12)">
+    <div id="detail"></div>
+
+    <section class="section" style="padding-bottom:var(--section-md)">
+      <div class="section-head" data-animate>
+        <span class="eyebrow">You may also like</span>
+        <h2>同类推荐</h2>
+      </div>
+      <div class="product-grid" id="related"></div>
+    </section>
+  </div>
+</main>
+
+<div id="footer"></div>
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/app.js"></script>
+<script>
+const { $, esc, imgSrcset, fmt, daysBetween, todayStr, api, cart, toast, renderNav, renderFooter, observeReveals, productCard } = RT;
+renderNav('catalog');
+renderFooter();
+
+const rawId = new URLSearchParams(location.search).get('id') || '';
+const id = /^\d+$/.test(rawId) ? Number(rawId) : null;
+let product = null;
+
+// ---------- 收藏（保存在本机，账户页「我的收藏」读取同一份数据） ----------
+const FAV_KEY = 'rt_favs';
+function favs() {
+  try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; }
+}
+function isFav(pid) { return favs().some((f) => f.id === pid); }
+function syncFav() {
+  const btn = $('#favBtn');
+  if (!btn || !product) return;
+  const on = isFav(product.id);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  $('.ico', btn).textContent = on ? '♥' : '♡';
+  $('.lb', btn).textContent = on ? '已收藏' : '收藏';
+  btn.setAttribute('aria-label', on ? '取消收藏' : '收藏这件好物');
+}
+function toggleFav() {
+  if (!product) return;
+  const list = favs();
+  const i = list.findIndex((f) => f.id === product.id);
+  if (i >= 0) {
+    list.splice(i, 1);
+    toast('已从收藏中移除');
+  } else {
+    list.unshift({
+      id: product.id, name: product.name, image: product.image,
+      daily_price: product.daily_price, deposit: product.deposit, category: product.category,
+    });
+    toast('已收藏，可在账户页查看');
+  }
+  localStorage.setItem(FAV_KEY, JSON.stringify(list.slice(0, 60)));
+  syncFav();
+}
+
+function addDays(dateStr, n) {
+  const d = new Date(dateStr + 'T00:00:00');
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function recalc() {
+  const start = $('#startDate').value, end = $('#endDate').value;
+  const days = daysBetween(start, end);
+  const rent = days * product.daily_price;
+  $('#calcDays').textContent = days + ' 天';
+  $('#calcRent').textContent = fmt(rent);
+  $('#calcDeposit').textContent = fmt(product.deposit);
+  $('#calcTotal').textContent = fmt(rent + product.deposit);
+  $('#addBtn').disabled = days < 1;
+  return { start, end, days };
+}
+
+function showLoading() {
+  $('#detail').innerHTML = `
+    <div class="detail-grid" style="padding-bottom:var(--section-md)">
+      <div class="skeleton-card" aria-hidden="true"><div class="sk thumb" style="aspect-ratio:1/1"></div></div>
+      <div><div class="state-box"><span class="spinner"></span><p>正在加载商品信息…</p></div></div>
+    </div>`;
+}
+
+async function load() {
+  if (!id) {
+    $('#detail').innerHTML = `<div class="state-box"><span class="glyph">◆</span><p>缺少商品编号</p><a class="btn btn-sm" href="search.html">浏览全部好物</a></div>`;
+    return;
+  }
+  showLoading();
+  try {
+    product = await api('/api/products/' + id);
+  } catch (e) {
+    $('#detail').innerHTML = `<div class="state-box">
+      <span class="glyph">◆</span>
+      <p>${esc(e.message)}</p>
+      <a class="btn btn-sm" href="search.html">浏览其他好物</a>
+    </div>`;
+    return;
+  }
+  document.title = product.name + ' · RENTUPIA';
+
+  $('#detail').innerHTML = `
+    <div class="detail-grid" style="padding-bottom:var(--section-md)">
+      <div class="detail-visual" data-animate>
+        <img src="${esc(product.image)}" srcset="${esc(imgSrcset(product.image))}" sizes="(max-width: 900px) 100vw, 46vw" alt="${esc(product.name)}" loading="eager" fetchpriority="high" width="1000" height="1000">
+      </div>
+      <div class="detail-info" data-animate="2">
+        <span class="eyebrow">${esc(RT.catCn(product.category))}</span>
+        <h1>${esc(product.name)}</h1>
+        <div class="detail-actions">
+          <button type="button" class="fav-btn" id="favBtn" aria-pressed="false"><span class="ico">♡</span><span class="lb">收藏</span></button>
+          <button type="button" class="fav-btn" id="shareBtn"><span class="ico">↗</span><span>分享</span></button>
+        </div>
+        <div class="tag-row">${(product.tags || '').split(',').filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        <p class="desc">${esc(product.description)}</p>
+        <div class="detail-price-row">
+          <span class="big">${fmt(product.daily_price)}<small> /天</small></span>
+          <span class="deposit-note">押金 ${fmt(product.deposit)}（归还后全额退还）</span>
+        </div>
+        <div class="calc-box">
+          <div class="field-row">
+            <div class="field">
+              <label>起租日期</label>
+              <input type="date" id="startDate" value="${todayStr(1)}" min="${todayStr(0)}">
+            </div>
+            <div class="field">
+              <label>归还日期</label>
+              <input type="date" id="endDate" value="${todayStr(4)}" min="${todayStr(2)}">
+            </div>
+          </div>
+          <div class="calc-row"><span>租期</span><span id="calcDays"></span></div>
+          <div class="calc-row"><span>租金小计</span><span id="calcRent"></span></div>
+          <div class="calc-row"><span>押金（可退）</span><span id="calcDeposit"></span></div>
+          <div class="calc-row total"><span>应付合计</span><b id="calcTotal"></b></div>
+        </div>
+        <div style="display:flex;gap:var(--space-4)">
+          <button class="btn btn-primary btn-lg" id="addBtn" style="flex:1">加入租赁清单</button>
+          <a class="btn btn-ghost btn-lg" href="cart.html">查看清单</a>
+        </div>
+        <button class="btn btn-ghost" id="chatOwnerBtn" style="margin-top:var(--space-3);width:100%">💬 联系租主，问档期</button>
+        <p class="small muted" style="margin-top:var(--space-4)">★ ${esc(product.rating)} 分 · 已租赁 ${esc(product.rentals)} 次 · 全程损坏保险</p>
+      </div>
+    </div>`;
+
+  $('#related').innerHTML = (product.related || []).map((p, i) => productCard(p, i)).join('');
+
+  // 起租日期变化时，归还日期自动保持「至少晚一天」
+  $('#startDate').addEventListener('change', () => {
+    const start = $('#startDate').value;
+    if (!start) return;
+    const minEnd = addDays(start, 1);
+    $('#endDate').min = minEnd;
+    if (!$('#endDate').value || $('#endDate').value < minEnd) $('#endDate').value = minEnd;
+    recalc();
+  });
+  $('#endDate').addEventListener('change', recalc);
+  $('#favBtn').addEventListener('click', toggleFav);
+  $('#shareBtn').addEventListener('click', share);
+  $('#addBtn').addEventListener('click', () => {
+    const { start, end, days } = recalc();
+    if (days < 1) return toast('归还日期需晚于起租日期', 'err');
+    const existed = cart.all().some(
+      (i) => i.product_id === product.id && i.start === start && i.end === end
+    );
+    cart.add({
+      product_id: product.id, start, end,
+      name: product.name, image: product.image,
+      daily_price: product.daily_price, deposit: product.deposit,
+    });
+    toast(existed ? '该租期已在租赁清单中' : '已加入租赁清单');
+  });
+
+  // 联系租主：创建或复用会话，直接打开消息侧栏
+  $('#chatOwnerBtn').addEventListener('click', async () => {
+    if (!RT.token()) {
+      location.href = 'login.html?next=' + encodeURIComponent((location.pathname.split('/').pop() || 'index.html') + location.search);
+      return;
+    }
+    try {
+      const { id: convId } = await api('/api/conversations', {
+        method: 'POST', body: { product_id: product.id },
+      });
+      RT.openChat(convId);
+    } catch (e) {
+      if (e.status === 401) {
+        location.href = 'login.html?next=' + encodeURIComponent((location.pathname.split('/').pop() || 'index.html') + location.search);
+      } else {
+        toast(e.message, 'err');
+      }
+    }
+  });
+
+  syncFav();
+  recalc();
+  observeReveals();
+}
+
+async function share() {
+  const data = {
+    title: product ? product.name : document.title,
+    text: product ? '在 Rentupia 租「' + product.name + '」' : 'Rentupia',
+    url: location.href,
+  };
+  if (navigator.share) {
+    try { await navigator.share(data); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(location.href);
+    toast('链接已复制，可分享给朋友');
+  } catch {
+    toast('复制失败，请手动复制地址栏链接', 'err');
+  }
+}
+
+load();
+</script>
+</body>
+</html>

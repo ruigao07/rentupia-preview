@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+    <title>搜索 · RENTUPIA</title>
+    <meta name="description" content="在 Rentupia 搜索可租好物，按分类、价格与上架时间筛选排序，支持按天租赁与押金托管。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RENTUPIA">
+    <meta property="og:title" content="搜索 · RENTUPIA">
+    <meta property="og:description" content="在 Rentupia 搜索可租好物，按分类、价格与上架时间筛选排序，支持按天租赁与押金托管。">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- @site-meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F5F7">
+</head>
+
+<body>
+<div id="nav">
+      <nav class="nav">
+        <div class="nav-inner">
+          <a class="brand" href="index.html">
+            <span class="brand-word"><span class="rent">RENT</span>UPIA</span><span class="cn">万物皆可租</span>
+          </a>
+          <div class="nav-links">
+            <a class="nav-icon " href="index.html" aria-label="首页" title="首页">
+              <svg width="15" height="15" viewBox="0 0 576 512" aria-hidden="true"><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"></path></svg>
+            </a>
+            <button type="button" class="nav-icon " id="navChat" aria-label="消息" title="消息">
+              <svg width="15" height="15" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 448c141.4 0 256-93.1 256-208S397.4 32 256 32S0 125.1 0 240c0 45.1 17.7 86.8 47.7 120.9c-1.9 24.5-11.4 46.3-21.4 62.9c-5.5 9.2-11.1 16.6-15.2 21.6c-2.1 2.5-3.7 4.4-4.9 5.7c-.6 .6-1 1.1-1.3 1.4l-.3 .3 0 0 0 0 0 0 0 0c-4.6 4.6-5.9 11.4-3.4 17.4c2.5 6 8.3 9.9 14.8 9.9c28.7 0 57.6-8.9 81.6-19.3c22.9-10 42.4-21.9 54.3-30.6c31.8 11.5 67 17.9 104.1 17.9zM128 208a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm128 0a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm96 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"></path></svg>
+            </button>
+            <button type="button" class="nav-icon " id="navUser" aria-label="我的账户" title="我的账户">
+              <svg width="13" height="13" viewBox="0 0 448 512" aria-hidden="true"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"></path></svg>
+            </button>
+            <button type="button" class="nav-icon" id="navHelp" aria-label="客服" title="客服">
+              <svg width="15" height="15" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM169.8 165.3c7.9-22.3 29.1-37.3 52.8-37.3h58.3c34.9 0 63.1 28.3 63.1 63.1c0 22.6-12.1 43.5-31.7 54.8L280 264.4c-.2 13-10.9 23.6-24 23.6c-13.3 0-24-10.7-24-24V250.5c0-8.6 4.6-16.5 12.1-20.8l44.3-25.4c4.7-2.7 7.6-7.7 7.6-13.1c0-8.4-6.8-15.1-15.1-15.1H222.6c-3.4 0-6.4 2.1-7.5 5.3l-.4 1.2c-4.4 12.5-18.2 19-30.6 14.6s-19-18.2-14.6-30.6l.4-1.2zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"></path></svg>
+            </button>
+          </div>
+        </div>
+      </nav></div>
+
+<main class="page">
+  <div class="container">
+    <div style="height: 40px;"></div>
+    <!-- 与首页一致的居中搜索条 -->
+    <form id="searchForm" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+        <input type="text" id="kw" placeholder="想租点什么？" style="height: 44px; padding: 0 20px; min-width: 320px; background: rgba(255,255,255,.9); border: 1px solid var(--line-strong); border-radius: 999px; -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);">
+        <button id="se" class="btn btn-primary" style="height: 44px; padding: 0 24px;">搜索</button>
+    </form>
+    <div style="height: 20px;"></div>
+    <div id="catChips" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;"><button type="button" class="chip active" data-cat="">全部</button><button type="button" class="chip " data-cat="Vehicle">出行载具</button><button type="button" class="chip " data-cat="Luxury">奢侈品</button><button type="button" class="chip " data-cat="Cloths">服装首饰</button><button type="button" class="chip " data-cat="Devices">数码设备</button><button type="button" class="chip " data-cat="House">功能场地</button><button type="button" class="chip " data-cat="Data">问卷数据</button></div>
+    <div style="height: 14px;"></div>
+    <div class="sort-row" id="sortRow" aria-label="排序方式"></div>
+    <div style="height: 30px;"></div>
+
+    <p class="small muted" id="resultInfo" style="text-align: center;">正在加载好物…</p>
+    <div style="height: 20px;"></div>
+    <div class="product-grid" id="grid" style="padding-bottom: var(--section-md);">
+      <noscript>
+      <a class="product-card is-visible" href="product.html?id=1" data-animate="1">
+        <div class="thumb"><img src="images/p1.jpg" alt="徕卡 Leica Q3 全画幅便携相机" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat">Devices</div>
+          <div class="name">徕卡 Leica Q3 全画幅便携相机</div>
+          <div class="meta">
+            <span class="price">¥260<small> /天</small></span>
+            <span class="rating">★ 4.9 · 326 次租赁</span>
+          </div>
+        </div>
+      </a>
+      <a class="product-card is-visible" href="product.html?id=8" data-animate="2">
+        <div class="thumb"><img src="images/b1.jpg" alt="精装艺术画册套装（10 册）" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat">Luxury</div>
+          <div class="name">精装艺术画册套装（10 册）</div>
+          <div class="meta">
+            <span class="price">¥30<small> /天</small></span>
+            <span class="rating">★ 4.9 · 154 次租赁</span>
+          </div>
+        </div>
+      </a>
+      <a class="product-card is-visible" href="product.html?id=16" data-animate="3">
+        <div class="thumb"><img src="images/d2.jpg" alt="国际漫游数据卡" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat">Data</div>
+          <div class="name">国际漫游数据卡</div>
+          <div class="meta">
+            <span class="price">¥15<small> /天</small></span>
+            <span class="rating">★ 4.6 · 521 次租赁</span>
+          </div>
+        </div>
+      </a>
+      <a class="product-card is-visible" href="product.html?id=15" data-animate="4">
+        <div class="thumb"><img src="images/d1.jpg" alt="5G 移动 WiFi 热点" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat">Data</div>
+          <div class="name">5G 移动 WiFi 热点</div>
+          <div class="meta">
+            <span class="price">¥25<small> /天</small></span>
+            <span class="rating">★ 4.7 · 436 次租赁</span>
+          </div>
+        </div>
+      </a>
+      <a class="product-card is-visible" href="product.html?id=3" data-animate="1">
+        <div class="thumb"><img src="images/p4.jpg" alt="索尼 Sony A7R V + 24-70mm GM II" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat">Devices</div>
+          <div class="name">索尼 Sony A7R V + 24-70mm GM II</div>
+          <div class="meta">
+            <span class="price">¥220<small> /天</small></span>
+            <span class="rating">★ 4.7 · 289 次租赁</span>
+          </div>
+        </div>
+      </a>
+      <a class="product-card is-visible" href="product.html?id=11" data-animate="2">
+        <div class="thumb"><img src="images/p7.jpg" alt="英伦羊毛礼服三件套" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat">Cloths</div>
+          <div class="name">英伦羊毛礼服三件套</div>
+          <div class="meta">
+            <span class="price">¥240<small> /天</small></span>
+            <span class="rating">★ 4.8 · 176 次租赁</span>
+          </div>
+        </div>
+      </a>
+      <a class="product-card is-visible" href="product.html?id=22" data-animate="3">
+        <div class="thumb"><img src="images/o2.jpg" alt="折叠露营桌椅套装（1 桌 2 椅）" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat">Outdoor</div>
+          <div class="name">折叠露营桌椅套装（1 桌 2 椅）</div>
+          <div class="meta">
+            <span class="price">¥60<small> /天</small></span>
+            <span class="rating">★ 4.7 · 154 次租赁</span>
+          </div>
+        </div>
+      </a>
+      <a class="product-card is-visible" href="product.html?id=24" data-animate="4">
+        <div class="thumb"><img src="images/t2.jpg" alt="家用高压清洗机" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat">Tools</div>
+          <div class="name">家用高压清洗机</div>
+          <div class="meta">
+            <span class="price">¥55<small> /天</small></span>
+            <span class="rating">★ 4.7 · 118 次租赁</span>
+          </div>
+        </div>
+      </a>
+      </noscript>
+    </div>
+    <div id="gridEnd" aria-hidden="true"></div>
+  </div>
+</main>
+
+<div id="footer">
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <a class="brand" href="index.html"><span class="brand-word"><span class="rent">RENT</span>UPIA</span></a>
+              <p class="brand-sub">拥有，不必占有。</p>
+            </div>
+            <div>
+              <h4>租主与伙伴</h4>
+              <a href="owner.html">成为租主</a>
+              <a href="submit.html">提交好物</a>
+              <a href="creator.html">创作者计划</a>
+              <a href="partner.html">品牌合作</a>
+            </div>
+            <div>
+              <h4>关于</h4>
+              <a href="about.html">关于 Rentupia</a>
+              <a href="terms.html">租赁规则</a>
+              <a href="privacy.html">隐私政策</a>
+              <a href="contact.html">联系我们</a>
+            </div>
+            <div>
+              <h4>分类</h4>
+              <a href="search.html">全部租赁</a>
+              <a href="search.html?category=Vehicle">Vehicle</a>
+              <a href="search.html?category=Luxury">Luxury</a>
+              <a href="search.html?category=Cloths">Cloths</a>
+              <a href="search.html?category=Devices">Devices</a>
+              <a href="search.html?category=House">House</a>
+              <a href="search.html?category=Data">Data</a>
+              <a href="search.html?category=Sports">Sports</a>
+              <a href="search.html?category=Instruments">Instruments</a>
+              <a href="search.html?category=Outdoor">Outdoor</a>
+              <a href="search.html?category=Tools">Tools</a>
+              <a href="search.html?sort=newest">最新上架</a>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© 2026 RENTUPIA · 万物皆可租</span>
+            <span class="serif-i">Own less. Experience more.</span>
+          </div>
+        </div>
+      </footer></div>
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/app.js"></script>
+<script>
+const { $, api, renderNav, renderFooter, observeReveals, productCard } = RT;
+renderNav('search');
+renderFooter();
+
+const params = new URLSearchParams(location.search);
+const ALLOWED_CATS = ['Vehicle', 'Luxury', 'Cloths', 'Devices', 'House', 'Data', 'Sports', 'Instruments', 'Outdoor', 'Tools'];
+const rawCategory = params.get('category') || '';
+let state = {
+  q: params.get('q') || '',
+  category: ALLOWED_CATS.includes(rawCategory) ? rawCategory : '',
+  sort: params.get('sort') || '',
+};
+$('#kw').value = state.q;
+
+let CATS = [];
+let reqSeq = 0;
+
+// 分类值（接口/链接里仍用英文）→ 中文展示
+const CAT_CN = {
+  Vehicle: '出行载具', Luxury: '奢侈品', Cloths: '服装首饰',
+  Devices: '数码设备', House: '功能场地', Data: '问卷数据',
+  Sports: '运动', Instruments: '乐器', Outdoor: '户外', Tools: '工具',
+};
+const catLabel = (c) => CAT_CN[c] || c;
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+));
+
+const SORTS = [
+  ['', '推荐'],
+  ['newest', '最新上架'],
+  ['hot', '最热'],
+  ['price_asc', '价格从低到高'],
+  ['price_desc', '价格从高到低'],
+];
+
+function renderChips() {
+  $('#catChips').innerHTML = [''].concat(CATS).map(c =>
+    `<button type="button" class="chip ${state.category === c ? 'active' : ''}" data-cat="${esc(c)}">${c ? esc(catLabel(c)) : '全部'}</button>`
+  ).join('');
+}
+
+function renderSort() {
+  $('#sortRow').innerHTML = '<span class="label">排序</span>' + SORTS.map(([v, label]) =>
+    `<button type="button" class="chip ${state.sort === v ? 'active' : ''}" data-sort="${v}">${label}</button>`
+  ).join('');
+}
+
+// 把当前筛选条件写回地址栏，刷新 / 分享链接后仍保持同样的结果
+function syncUrl() {
+  const qs = new URLSearchParams();
+  if (state.q) qs.set('q', state.q);
+  if (state.category) qs.set('category', state.category);
+  if (state.sort) qs.set('sort', state.sort);
+  const url = 'search.html' + (qs.toString() ? '?' + qs.toString() : '');
+  try { history.replaceState(null, '', url); } catch { /* 忽略 */ }
+}
+
+function showSkeleton() {
+  $('#resultInfo').textContent = '正在加载好物…';
+  $('#grid').innerHTML = Array.from({ length: 6 }, () =>
+    `<div class="skeleton-card" aria-hidden="true">
+      <div class="thumb sk"></div>
+      <div class="body">
+        <div class="line sk short"></div>
+        <div class="line sk"></div>
+        <div class="line sk short"></div>
+      </div>
+    </div>`
+  ).join('');
+}
+
+$('#catChips').addEventListener('click', (e) => {
+  const btn = e.target.closest('.chip');
+  if (!btn) return;
+  state.category = btn.dataset.cat;
+  renderChips();
+  load(true);
+});
+
+$('#sortRow').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-sort]');
+  if (!btn) return;
+  state.sort = btn.dataset.sort;
+  renderSort();
+  load(true);
+});
+
+$('#searchForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  state.q = $('#kw').value.trim();
+  load(true);
+});
+
+$('#grid').addEventListener('click', (e) => {
+  if (e.target.closest('[data-retry]')) load(true);
+});
+
+const PAGE_SIZE = 12;
+let page = 1;
+let hasMore = false;
+let loading = false;
+let rendered = 0;
+
+async function load(reset = true) {
+  if (!reset && loading) return;
+  const my = reset ? ++reqSeq : reqSeq;
+  if (reset) {
+    page = 1;
+    rendered = 0;
+    syncUrl();
+    showSkeleton();
+  }
+  loading = true;
+  const qs = new URLSearchParams();
+  if (state.q) qs.set('q', state.q);
+  if (state.category) qs.set('category', state.category);
+  if (state.sort) qs.set('sort', state.sort);
+  qs.set('page', String(page));
+  qs.set('page_size', String(PAGE_SIZE));
+  try {
+    const data = await api('/api/products?' + qs.toString());
+    if (my !== reqSeq) return; // 只渲染最后一次查询，避免快速切换时的竞态
+    const items = data.items || [];
+    const total = Number(data.total || items.length);
+    hasMore = Boolean(data.has_more);
+    page = Number(data.page || page) + 1;
+    $('#resultInfo').textContent = total
+      ? `共 ${total} 件好物${state.category ? ' · ' + catLabel(state.category) : ''}${state.q ? ' · “' + state.q + '”' : ''}`
+      : '';
+    if (reset) $('#grid').innerHTML = '';
+    if (items.length) {
+      $('#grid').insertAdjacentHTML('beforeend', items.map((p, i) => productCard(p, rendered + i)).join(''));
+      rendered += items.length;
+    } else if (reset) {
+      $('#grid').innerHTML = '<div class="state-box"><span class="glyph">◆</span><p>没有找到匹配的好物，换个关键词或分类试试</p><button type="button" class="btn btn-sm" data-retry>重新搜索</button></div>';
+    }
+    observeReveals();
+  } catch (e) {
+    if (my !== reqSeq) return;
+    if (reset) {
+      $('#resultInfo').textContent = '';
+      $('#grid').innerHTML = `<div class="state-box"><span class="glyph">◆</span><p>加载失败：${esc(e.message)}</p><button type="button" class="btn btn-sm" data-retry>重新加载</button></div>`;
+    }
+  } finally {
+    if (my === reqSeq) {
+      loading = false;
+      // 首屏不足一屏时继续补下一页
+      if (hasMore) {
+        setTimeout(() => {
+          if (!loading && hasMore && gridEnd.getBoundingClientRect().top < window.innerHeight + 300) load(false);
+        }, 0);
+      }
+    }
+  }
+}
+
+// 滚动到列表底部时自动加载下一页，不新增可见控件
+const gridEnd = $('#gridEnd');
+if (gridEnd && 'IntersectionObserver' in window) {
+  new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting) && hasMore && !loading) load(false);
+  }, { rootMargin: '300px' }).observe(gridEnd);
+}
+
+renderChips();
+renderSort();
+// 搜索页只保留最初上线的六个分类，后续扩充的类目不出现在筛选栏
+const BASE_CATS = ['Vehicle', 'Luxury', 'Cloths', 'Devices', 'House', 'Data'];
+api('/api/categories')
+  .then(({ items }) => {
+    const all = items.map((i) => i.category);
+    CATS = BASE_CATS.filter((c) => all.includes(c));
+    // 从页脚等入口带进来的非常规分类，也补一个 chip，避免筛选状态不可见
+    if (state.category && !CATS.includes(state.category)) CATS.push(state.category);
+    renderChips();
+  })
+  .catch(() => {});
+load(true);
+</script>
+
+
+</body></html>

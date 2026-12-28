@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>页面不存在 · RENTUPIA</title>
+<meta name="description" content="你访问的页面不存在或已移动，可以返回首页或去搜索可租好物。">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F5F7">
+</head>
+<body>
+<div id="nav"></div>
+
+<main class="page">
+  <div class="container">
+    <div class="state-box" style="min-height:60vh;padding-top:var(--section-md)">
+      <span class="glyph" style="font-size:clamp(56px,12vw,104px)">404</span>
+      <h1 style="margin:0;font-size:var(--text-2xl)">这里没有可租的东西</h1>
+      <p>页面可能已下架或地址输入有误。</p>
+      <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;justify-content:center;margin-top:var(--space-4)">
+        <a class="btn btn-primary" href="index.html">回到首页</a>
+        <a class="btn" href="search.html">搜索好物</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="footer"></div>
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+  const { renderNav, renderFooter } = RT;
+  renderNav('404');
+  renderFooter();
+})();
+</script>
+</body></html>

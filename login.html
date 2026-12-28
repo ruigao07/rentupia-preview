@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 · RENTUPIA</title>
+    <meta name="description" content="登录或注册 Rentupia 账户，管理租赁订单、收藏与站内消息。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RENTUPIA">
+    <meta property="og:title" content="登录 · RENTUPIA">
+    <meta property="og:description" content="登录或注册 Rentupia 账户，管理租赁订单、收藏与站内消息。">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- @site-meta -->
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F5F7">
+</head>
+<body>
+<div id="nav"></div>
+
+<main class="page">
+  <div class="auth-wrap">
+    <div class="auth-card panel-glass" data-animate>
+      <div id="authForm">
+      <div class="auth-head">
+        <span class="brand"><span class="brand-word"><span class="rent">RENT</span>UPIA</span></span>
+        <h1 id="authTitle">欢迎回来</h1>
+        <p class="tip" id="authSub">纯浏览器演示版：可直接注册，或用演示账号 <code>demo@rentupia.test</code> / <code>password123</code> 登录</p>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="active">登录</button>
+        <button type="button" id="tabRegister">注册</button>
+      </div>
+      <form id="form" novalidate>
+        <div class="field" id="nameField" hidden>
+          <label for="fName">昵称</label>
+          <input id="fName" placeholder="如何称呼你" autocomplete="name" maxlength="24">
+        </div>
+        <div class="field" id="emailField">
+          <label for="fEmail">邮箱</label>
+          <input id="fEmail" type="email" placeholder="you@example.com" autocomplete="email" autofocus>
+        </div>
+        <div class="field" id="passField">
+          <label for="fPass">密码</label>
+          <div class="pass-wrap">
+            <input id="fPass" type="password" placeholder="至少 6 位" autocomplete="current-password">
+            <button type="button" class="pass-toggle" id="passToggle" aria-label="显示密码">显示</button>
+          </div>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="submitBtn">登录</button>
+      </form>
+      <p class="tip auth-terms">登录即代表同意<a href="terms.html">《租赁服务协议》</a>与<a href="privacy.html">《隐私政策》</a> · <a href="#" id="forgotLink">忘记密码？</a></p>
+      </div>
+
+      <div id="resetPanel" hidden>
+        <div class="auth-head">
+          <span class="brand"><span class="brand-word"><span class="rent">RENT</span>UPIA</span></span>
+          <h1>重置密码</h1>
+          <p class="tip" id="resetSub">输入注册邮箱，我们会发送重置链接</p>
+        </div>
+        <form id="resetForm" novalidate>
+          <div class="field" id="resetEmailField">
+            <label for="resetEmail">邮箱</label>
+            <input id="resetEmail" type="email" placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="field" id="resetPassField" hidden>
+            <label for="resetPass">新密码</label>
+            <input id="resetPass" type="password" placeholder="至少 8 位" autocomplete="new-password">
+          </div>
+          <p class="form-error" id="resetError" role="alert" hidden></p>
+          <button class="btn btn-primary btn-lg btn-block" type="submit" id="resetBtn">发送重置链接</button>
+        </form>
+        <p class="tip auth-terms"><a href="#" id="resetBack">返回登录</a></p>
+      </div>
+
+      <div id="authDone" class="auth-done" hidden>
+        <div class="auth-avatar" id="authAvatar">R</div>
+        <h1>你已登录</h1>
+        <p class="tip" id="authWho"></p>
+        <div class="auth-done-actions">
+          <a class="btn btn-primary btn-lg btn-block" id="authContinue" href="index.html">继续前往</a>
+          <button type="button" class="btn btn-block" id="authSwitch">切换账号</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/app.js"></script>
+<script>
+const { $, $$, api, saveAuth, clearAuth, user, hasSession, toast, renderNav, observeReveals } = RT;
+renderNav('login');
+observeReveals();
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+let mode = 'login';
+let busy = false;
+
+// 只接受站内路径，避免 next 被利用跳转到站外
+const rawNext = new URLSearchParams(location.search).get('next') || '';
+const cleanNext = rawNext.replace(/^\/+/, '');
+const next = cleanNext && !cleanNext.includes('://') && !cleanNext.includes('\\') && !cleanNext.startsWith('..') ? cleanNext : 'index.html';
+
+// 已登录：不再要求重复登录，可直接继续或切换账号
+if (hasSession()) {
+  const me = user() || {};
+  $('#authForm').hidden = true;
+  $('#authDone').hidden = false;
+  $('#authAvatar').textContent = (me.name || 'R').trim().charAt(0).toUpperCase();
+  $('#authWho').textContent = [me.name, me.email].filter(Boolean).join(' · ');
+  $('#authContinue').href = next;
+}
+
+$('#authSwitch').addEventListener('click', async () => {
+  try { await api('/api/auth/logout', { method: 'POST' }); } catch { /* 忽略网络异常 */ }
+  clearAuth();
+  $('#authDone').hidden = true;
+  $('#authForm').hidden = false;
+  toast('已退出当前账号');
+});
+
+// ---- 邮箱验证 ----
+const verifyTokenParam = new URLSearchParams(location.search).get('verify_token') || '';
+if (verifyTokenParam) {
+  api('/api/auth/verify-email', { method: 'POST', body: { token: verifyTokenParam } })
+    .then(() => toast('邮箱已验证，请登录'))
+    .catch((err) => toast(err.message, 'err'))
+    .finally(() => history.replaceState(null, '', 'login.html'));
+}
+
+// ---- 忘记密码 / 重置密码 ----
+const resetToken = new URLSearchParams(location.search).get('reset_token') || '';
+const resetPanel = $('#resetPanel');
+const resetError = $('#resetError');
+
+function showResetError(msg) {
+  resetError.textContent = msg || '';
+  resetError.hidden = !msg;
+}
+
+function openResetPanel() {
+  $('#authForm').hidden = true;
+  $('#authDone').hidden = true;
+  resetPanel.hidden = false;
+  if (resetToken) {
+    $('#resetSub').textContent = '设置你的新密码';
+    $('#resetEmailField').hidden = true;
+    $('#resetPassField').hidden = false;
+    $('#resetBtn').textContent = '设置新密码';
+    $('#resetPass').focus();
+  } else {
+    $('#resetSub').textContent = '输入注册邮箱，我们会发送重置链接';
+    $('#resetEmailField').hidden = false;
+    $('#resetPassField').hidden = true;
+    $('#resetBtn').textContent = '发送重置链接';
+    $('#resetEmail').focus();
+  }
+}
+
+if (resetToken) openResetPanel();
+
+$('#forgotLink').addEventListener('click', (e) => {
+  e.preventDefault();
+  $('#resetEmail').value = $('#fEmail').value.trim();
+  showResetError('');
+  openResetPanel();
+});
+
+$('#resetBack').addEventListener('click', (e) => {
+  e.preventDefault();
+  resetPanel.hidden = true;
+  $('#authForm').hidden = false;
+  showResetError('');
+  if (resetToken) history.replaceState(null, '', 'login.html');
+});
+
+$('#resetForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  showResetError('');
+  const btn = $('#resetBtn');
+  const original = btn.textContent;
+  btn.disabled = true;
+  try {
+    if (resetToken) {
+      const password = $('#resetPass').value;
+      if (password.length < 8) throw new Error('新密码至少 8 位');
+      btn.textContent = '设置中…';
+      await api('/api/auth/reset-password', { method: 'POST', body: { token: resetToken, password } });
+      toast('密码已重置，请重新登录');
+      history.replaceState(null, '', 'login.html');
+      setTimeout(() => location.replace('login.html'), 600);
+    } else {
+      const email = $('#resetEmail').value.trim();
+      if (!EMAIL_RE.test(email)) throw new Error('邮箱格式不正确');
+      btn.textContent = '发送中…';
+      await api('/api/auth/forgot-password', { method: 'POST', body: { email } });
+      toast('如果该邮箱已注册，重置链接已发送');
+      $('#resetSub').textContent = '请查收邮件中的重置链接（30 分钟内有效）';
+    }
+  } catch (err) {
+    showResetError(err.message || '请求失败，请稍后再试');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = original;
+  }
+});
+
+function setError(msg) {
+  const box = $('#formError');
+  box.textContent = msg || '';
+  box.hidden = !msg;
+}
+function markInvalid(field) {
+  field.classList.add('invalid');
+  const input = field.querySelector('input');
+  if (input) input.focus();
+}
+function clearInvalid() {
+  $$('.field.invalid').forEach((f) => f.classList.remove('invalid'));
+}
+function labelFor(m) {
+  return m === 'login' ? { title: '欢迎回来', sub: '登录后即可联系租主、管理你的租赁订单', btn: '登录' }
+    : { title: '创建账户', sub: '注册后即可收藏好物、发起租赁', btn: '创建账户' };
+}
+
+function setMode(m) {
+  mode = m;
+  $('#tabLogin').classList.toggle('active', m === 'login');
+  $('#tabRegister').classList.toggle('active', m === 'register');
+  $('#nameField').hidden = m !== 'register';
+  $('#fPass').autocomplete = m === 'login' ? 'current-password' : 'new-password';
+  // 切换登录 / 注册时清空密码与错误，避免带着上一次的输入提交
+  $('#fPass').value = '';
+  const l = labelFor(m);
+  $('#authTitle').textContent = l.title;
+  $('#authSub').textContent = l.sub;
+  $('#submitBtn').textContent = l.btn;
+  setError('');
+  clearInvalid();
+}
+
+$('#tabLogin').addEventListener('click', () => setMode('login'));
+$('#tabRegister').addEventListener('click', () => setMode('register'));
+
+// 显示 / 隐藏密码
+$('#passToggle').addEventListener('click', () => {
+  const input = $('#fPass');
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  const btn = $('#passToggle');
+  btn.textContent = show ? '隐藏' : '显示';
+  btn.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+  input.focus();
+});
+
+// 输入时清除该字段的错误提示
+$$('#form input').forEach((input) => {
+  input.addEventListener('input', () => {
+    setError('');
+    input.closest('.field').classList.remove('invalid');
+  });
+});
+
+function validate() {
+  clearInvalid();
+  if (mode === 'register' && !$('#fName').value.trim()) {
+    markInvalid($('#nameField'));
+    return '请填写昵称';
+  }
+  const email = $('#fEmail').value.trim();
+  if (!email) { markInvalid($('#emailField')); return '请输入邮箱'; }
+  if (!EMAIL_RE.test(email)) { markInvalid($('#emailField')); return '邮箱格式不正确'; }
+  const pass = $('#fPass').value;
+  if (!pass) { markInvalid($('#passField')); return '请输入密码'; }
+  if (mode === 'register' && pass.length < 6) { markInvalid($('#passField')); return '密码至少 6 位'; }
+  return '';
+}
+
+$('#form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (busy) return;
+  const msg = validate();
+  if (msg) return setError(msg);
+
+  busy = true;
+  const btn = $('#submitBtn');
+  const original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = mode === 'login' ? '登录中…' : '创建中…';
+  try {
+    const path = mode === 'login' ? '/api/auth/login' : '/api/auth/register';
+    const body = { email: $('#fEmail').value.trim(), password: $('#fPass').value };
+    if (mode === 'register') body.name = $('#fName').value.trim();
+    const data = await api(path, { method: 'POST', body });
+    saveAuth(data.token, data.user);
+    toast('欢迎，' + data.user.name);
+    setTimeout(() => location.replace(next), 500);
+  } catch (err) {
+    setError(err.message || '请求失败，请稍后再试');
+    btn.disabled = false;
+    btn.textContent = original;
+    busy = false;
+  }
+});
+</script>
+</body>
+</html>

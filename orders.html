@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的订单 · RENTUPIA</title>
+    <meta name="description" content="Rentupia 个人中心：个人信息、交易记录、商品出租与我的收藏。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RENTUPIA">
+    <meta property="og:title" content="我的订单 · RENTUPIA">
+    <meta property="og:description" content="Rentupia 个人中心：个人信息、交易记录、商品出租与我的收藏。">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- @site-meta -->
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F5F7">
+</head>
+<body>
+<div id="nav">
+      <nav class="nav">
+        <div class="nav-inner">
+          <a class="brand" href="index.html">
+            <span class="brand-word"><span class="rent">RENT</span>UPIA</span><span class="cn">万物皆可租</span>
+          </a>
+          <div class="nav-links">
+            <a class="nav-icon " href="index.html" aria-label="首页" title="首页">
+              <svg width="15" height="15" viewBox="0 0 576 512" aria-hidden="true"><path d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"></path></svg>
+            </a>
+            <button type="button" class="nav-icon " id="navChat" aria-label="消息" title="消息">
+              <svg width="15" height="15" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 448c141.4 0 256-93.1 256-208S397.4 32 256 32S0 125.1 0 240c0 45.1 17.7 86.8 47.7 120.9c-1.9 24.5-11.4 46.3-21.4 62.9c-5.5 9.2-11.1 16.6-15.2 21.6c-2.1 2.5-3.7 4.4-4.9 5.7c-.6 .6-1 1.1-1.3 1.4l-.3 .3 0 0 0 0 0 0 0 0c-4.6 4.6-5.9 11.4-3.4 17.4c2.5 6 8.3 9.9 14.8 9.9c28.7 0 57.6-8.9 81.6-19.3c22.9-10 42.4-21.9 54.3-30.6c31.8 11.5 67 17.9 104.1 17.9zM128 208a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm128 0a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm96 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"></path></svg>
+            </button>
+            <button type="button" class="nav-icon active" id="navUser" aria-label="我的账户" title="我的账户">
+              <svg width="13" height="13" viewBox="0 0 448 512" aria-hidden="true"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"></path></svg>
+            </button>
+            <button type="button" class="nav-icon" id="navHelp" aria-label="客服" title="客服">
+              <svg width="15" height="15" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM169.8 165.3c7.9-22.3 29.1-37.3 52.8-37.3h58.3c34.9 0 63.1 28.3 63.1 63.1c0 22.6-12.1 43.5-31.7 54.8L280 264.4c-.2 13-10.9 23.6-24 23.6c-13.3 0-24-10.7-24-24V250.5c0-8.6 4.6-16.5 12.1-20.8l44.3-25.4c4.7-2.7 7.6-7.7 7.6-13.1c0-8.4-6.8-15.1-15.1-15.1H222.6c-3.4 0-6.4 2.1-7.5 5.3l-.4 1.2c-4.4 12.5-18.2 19-30.6 14.6s-19-18.2-14.6-30.6l.4-1.2zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"></path></svg>
+            </button>
+          </div>
+        </div>
+      </nav></div>
+
+<main class="page">
+  <div class="container">
+    <div class="acct-layout">
+      <!-- 左栏：GitHub 个人页式资料卡 + 导航 -->
+      <aside class="acct-side is-visible" data-animate="">
+        <div class="acct-avatar" id="acctAvatar" role="button" tabindex="0" aria-label="更换头像" title="点击更换头像">M</div>
+        <div class="acct-name" id="acctName">mentorkuz</div>
+        <div class="acct-mail" id="acctMail">richardruikoh@outlook.com · 会员 #0004</div>
+        <nav class="acct-nav" aria-label="个人中心导航">
+          <a href="#profile">个人信息</a>
+          <a href="#trade" class="active">交易记录<span id="navOrderCount">1</span></a>
+          <a href="#sell">商品出租</a>
+          <a href="#favorites">我的收藏<span id="navFavCount">0</span></a>
+        </nav>
+        <button type="button" class="acct-logout" id="acctLogout">退出登录</button>
+      </aside>
+
+      <!-- 右栏：个人信息 / 交易记录 / 商品出租 -->
+      <section class="acct-main">
+        <div class="acct-sec is-visible" id="profile" data-animate="">
+          <div class="acct-head">
+            <h2>个人信息</h2>
+            <span class="muted small">账户资料</span>
+            <button type="button" class="acct-edit" id="editProfileBtn">修改个人信息</button>
+          </div>
+          <div class="acct-info">
+            <div><span>姓名</span><b id="infoName">mentorkuz</b></div>
+            <div><span>邮箱</span><b id="infoMail">richardruikoh@outlook.com</b></div>
+            <div><span>会员编号</span><b id="infoNo">0004</b></div>
+            <div><span>账户状态</span><b>正常</b></div>
+          </div>
+        </div>
+
+        <div class="acct-sec is-visible" id="trade" data-animate="2">
+          <div class="acct-head">
+            <h2>交易记录</h2>
+            <span class="muted small" id="acctSummary">共 1 单 · 进行中 1</span>
+          </div>
+          <div class="order-stats" id="stats">
+    <div class="stat hl">
+      <span>进行中</span>
+      <b>1</b>
+      <em>待起租 0 · 租赁中 1</em>
+    </div>
+    <div class="stat">
+      <span>累计租金</span>
+      <b>¥870</b>
+      <em>不含已取消订单</em>
+    </div>
+    <div class="stat">
+      <span>可退押金</span>
+      <b>¥8,500</b>
+      <em>归还验收后退回</em>
+    </div>
+    <div class="stat">
+      <span>历史订单</span>
+      <b>0</b>
+      <em>已归还 / 已取消</em>
+    </div></div>
+          <div class="seg" id="seg" role="tablist" aria-label="交易记录筛选"><button type="button" data-filter="all" class="active" role="tab" aria-selected="true">全部<span class="cnt">1</span></button><button type="button" data-filter="pending" class="" role="tab" aria-selected="false">待起租<span class="cnt">0</span></button><button type="button" data-filter="active" class="" role="tab" aria-selected="false">租赁中<span class="cnt">1</span></button><button type="button" data-filter="returned" class="" role="tab" aria-selected="false">已归还<span class="cnt">0</span></button><button type="button" data-filter="cancelled" class="" role="tab" aria-selected="false">已取消<span class="cnt">0</span></button></div>
+          <div id="list">
+    <div class="order-card is-visible" data-animate="1" data-id="2" data-status="active">
+      <div class="order-top">
+        <div class="order-id">
+          <span class="status status-active">租赁中</span>
+          <b>#000002</b>
+          <time>2026/11/2 17:32:39</time>
+        </div>
+        <div class="order-total">
+          <span>应付合计</span>
+          <b>¥9,370</b>
+        </div>
+      </div>
+      <div class="order-items">
+        
+        <div class="order-item-row">
+          <img src="images/p1.jpg" alt="徕卡 Leica Q3 全画幅便携相机" loading="lazy">
+          <div>
+            <div class="nm">徕卡 Leica Q3 全画幅便携相机</div>
+            <div class="pd">2026-11-02 → 2026-11-05 · 3 天 · 押金 ¥8,000</div>
+          </div>
+          <div class="amt">¥780</div>
+        </div>
+        <div class="order-item-row">
+          <img src="images/b1.jpg" alt="精装艺术画册套装（10 册）" loading="lazy">
+          <div>
+            <div class="nm">精装艺术画册套装（10 册）</div>
+            <div class="pd">2026-11-03 → 2026-11-06 · 3 天 · 押金 ¥500</div>
+          </div>
+          <div class="amt">¥90</div>
+        </div>
+      </div>
+      <div class="order-foot">
+        <div class="order-meta">
+          <span>租金 ¥870</span>
+          <span>押金 ¥8,500（可退）</span>
+          <span>最长 3 天 · 最晚归还 2026-11-05</span>
+        </div>
+        <div class="order-actions"><button class="btn btn-sm" data-act="track">查看物流</button><button class="btn btn-sm" data-act="renew">续租 7 天</button><button class="btn btn-sm btn-primary" data-act="return">确认归还</button></div>
+      </div>
+      <div class="order-track" hidden=""></div>
+    </div></div>
+        </div>
+
+        <div class="acct-sec is-visible" id="sell" data-animate="3">
+          <div class="acct-head">
+            <h2>商品出租</h2>
+            <span class="muted small">作为租主</span>
+          </div>
+          <div class="empty"><span class="glyph">◇</span>还没有上架出租的商品</div>
+        </div>
+
+        <div class="acct-sec is-visible" id="favorites" data-animate="4">
+          <div class="acct-head">
+            <h2>我的收藏</h2>
+            <span class="muted small" id="favCount"></span>
+          </div>
+          <div class="fav-list" id="favList"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="footer">
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <a class="brand" href="index.html"><span class="brand-word"><span class="rent">RENT</span>UPIA</span></a>
+              <p class="brand-sub">拥有，不必占有。</p>
+            </div>
+            <div>
+              <h4>租主与伙伴</h4>
+              <a href="owner.html">成为租主</a>
+              <a href="submit.html">提交好物</a>
+              <a href="creator.html">创作者计划</a>
+              <a href="partner.html">品牌合作</a>
+            </div>
+            <div>
+              <h4>关于</h4>
+              <a href="about.html">关于 Rentupia</a>
+              <a href="terms.html">租赁规则</a>
+              <a href="privacy.html">隐私政策</a>
+              <a href="contact.html">联系我们</a>
+            </div>
+            <div>
+              <h4>分类</h4>
+              <a href="search.html">全部租赁</a>
+              <a href="search.html?category=Vehicle">Vehicle</a>
+              <a href="search.html?category=Luxury">Luxury</a>
+              <a href="search.html?category=Cloths">Cloths</a>
+              <a href="search.html?category=Devices">Devices</a>
+              <a href="search.html?category=House">House</a>
+              <a href="search.html?category=Data">Data</a>
+              <a href="search.html?category=Sports">Sports</a>
+              <a href="search.html?category=Instruments">Instruments</a>
+              <a href="search.html?category=Outdoor">Outdoor</a>
+              <a href="search.html?category=Tools">Tools</a>
+              <a href="search.html?sort=newest">最新上架</a>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© 2026 RENTUPIA · 万物皆可租</span>
+            <span class="serif-i">Own less. Experience more.</span>
+          </div>
+        </div>
+      </footer></div>
+<!-- 头像库 -->
+<div class="acct-modal" id="avatarModal" hidden>
+  <div class="acct-mask" data-close></div>
+  <div class="acct-window" role="dialog" aria-modal="true" aria-labelledby="avatarTitle">
+    <div class="acct-window-head">
+      <div><b id="avatarTitle">更换头像</b><span>挑一个卡通形象，保存后全站生效</span></div>
+      <button type="button" class="acct-close" data-close aria-label="关闭">✕</button>
+    </div>
+    <div class="avatar-grid" id="avatarGrid"></div>
+  </div>
+</div>
+
+<!-- 修改个人信息 -->
+<div class="acct-modal" id="profileModal" hidden>
+  <div class="acct-mask" data-close></div>
+  <div class="acct-window" role="dialog" aria-modal="true" aria-labelledby="profileEditTitle">
+    <div class="acct-window-head">
+      <div><b id="profileEditTitle">修改个人信息</b><span>账号与安全、收货地址</span></div>
+      <button type="button" class="acct-close" data-close aria-label="关闭">✕</button>
+    </div>
+    <div class="acct-window-body">
+      <section class="acct-block">
+        <h3>账号与安全</h3>
+        <div class="field">
+          <label for="editName">昵称</label>
+          <input id="editName" maxlength="20" placeholder="你的昵称">
+        </div>
+        <div class="acct-block-foot">
+          <button type="button" class="btn btn-primary btn-sm" id="saveName">保存昵称</button>
+          <span class="muted small" id="editMail"></span>
+          <button type="button" class="btn btn-sm" id="resendVerify" hidden>发送验证邮件</button>
+        </div>
+        <div class="field">
+          <label for="curPass">当前密码</label>
+          <input id="curPass" type="password" autocomplete="current-password" placeholder="用于验证身份">
+        </div>
+        <div class="field">
+          <label for="newPass">新密码</label>
+          <input id="newPass" type="password" autocomplete="new-password" placeholder="至少 8 位">
+        </div>
+        <div class="acct-block-foot">
+          <button type="button" class="btn btn-sm" id="changePass">修改密码</button>
+        </div>
+      </section>
+      <section class="acct-block">
+        <h3>收货地址</h3>
+        <div id="addrList" class="addr-list"></div>
+        <div class="addr-form">
+          <input id="addrName" maxlength="20" placeholder="收件人">
+          <input id="addrPhone" maxlength="11" inputmode="numeric" placeholder="手机号">
+          <input id="addrDetail" maxlength="80" placeholder="详细地址（省市区 + 门牌号）">
+          <button type="button" class="btn btn-sm" id="addrAdd">添加地址</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function () {
+const { $, fmt, api, saveAuth, renderNav, renderFooter, requireAuth, toast } = RT;
+renderNav('orders', { minimal: true });
+renderFooter();
+if (!requireAuth()) return;
+
+// 左栏资料：姓名 / 邮箱 / 会员号 / 头像
+const me = RT.user() || {};
+let displayName = me.name || '我的账户';
+$('#acctName').textContent = displayName;
+$('#acctMail').textContent = [me.email, me.id ? '会员 #' + String(me.id).padStart(4, '0') : '']
+  .filter(Boolean).join(' · ');
+$('#acctLogout').addEventListener('click', () => RT.logout());
+
+// 个人信息区块
+$('#infoName').textContent = displayName;
+$('#infoMail').textContent = me.email || '—';
+$('#infoNo').textContent = me.id ? String(me.id).padStart(4, '0') : '—';
+
+// ---- 头像库 ----
+const AVATARS = [
+  '01-cat', '02-panda', '03-fox', '04-rabbit', '05-bear', '06-penguin',
+  '07-frog', '08-owl', '09-shiba', '10-monkey', '11-robot', '12-dino',
+];
+const AVATAR_KEY = 'rt_avatar';
+function renderAvatar() {
+  const el = $('#acctAvatar');
+  const id = localStorage.getItem(AVATAR_KEY);
+  if (id && AVATARS.includes(id)) {
+    el.innerHTML = `<img src="assets/avatars/${id}.svg" alt="我的头像">`;
+    el.classList.add('has-img');
+  } else {
+    el.textContent = displayName.trim().charAt(0).toUpperCase();
+    el.classList.remove('has-img');
+  }
+}
+renderAvatar();
+
+// 通用弹层开关
+function openModal(id) {
+  const el = $('#' + id);
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('open'));
+}
+function closeModal(el) {
+  el.classList.remove('open');
+  setTimeout(() => { el.hidden = true; }, 240);
+}
+document.querySelectorAll('.acct-modal').forEach((m) => {
+  m.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) closeModal(m);
+  });
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  document.querySelectorAll('.acct-modal.open').forEach(closeModal);
+});
+
+// 头像选择
+$('#avatarGrid').innerHTML = AVATARS.map((id) => `
+  <button type="button" class="avatar-pick" data-avatar="${id}">
+    <img src="assets/avatars/${id}.svg" alt="">
+  </button>`).join('');
+function openAvatar() {
+  $('#avatarGrid').querySelectorAll('.avatar-pick').forEach((b) => {
+    b.classList.toggle('active', b.dataset.avatar === localStorage.getItem(AVATAR_KEY));
+  });
+  openModal('avatarModal');
+}
+$('#acctAvatar').addEventListener('click', openAvatar);
+$('#acctAvatar').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openAvatar(); }
+});
+$('#avatarGrid').addEventListener('click', (e) => {
+  const btn = e.target.closest('.avatar-pick');
+  if (!btn) return;
+  localStorage.setItem(AVATAR_KEY, btn.dataset.avatar);
+  renderAvatar();
+  closeModal($('#avatarModal'));
+  toast('头像已更新');
+});
+
+// ---- 修改个人信息：账号与安全 + 收货地址 ----
+$('#editProfileBtn').addEventListener('click', () => {
+  $('#editName').value = displayName === '我的账户' ? '' : displayName;
+  $('#editMail').textContent = me.email ? '登录邮箱：' + me.email : '';
+  renderAddresses();
+  openModal('profileModal');
+});
+// 邮箱验证状态：以后端为准，未验证时显示重发按钮
+const resendVerify = $('#resendVerify');
+api('/api/auth/me').then(({ user: fresh }) => {
+  if (!fresh) return;
+  me.email_verified = fresh.email_verified;
+  saveAuth(RT.token(), { ...(RT.user() || {}), ...fresh });
+  resendVerify.hidden = Boolean(fresh.email_verified);
+}).catch(() => {
+  resendVerify.hidden = me.email_verified !== 0;
+});
+resendVerify.addEventListener('click', async () => {
+  resendVerify.disabled = true;
+  try {
+    await api('/api/auth/resend-verification', { method: 'POST' });
+    toast('验证邮件已发送，请查收');
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    resendVerify.disabled = false;
+  }
+});
+
+$('#changePass').addEventListener('click', async () => {
+  const current = $('#curPass').value;
+  const next = $('#newPass').value;
+  if (!current) return toast('请输入当前密码', 'err');
+  if (next.length < 8) return toast('新密码至少 8 位', 'err');
+  const btn = $('#changePass');
+  btn.disabled = true;
+  try {
+    const data = await api('/api/auth/change-password', {
+      method: 'POST',
+      body: { current_password: current, new_password: next },
+    });
+    saveAuth(data.token, data.user);
+    $('#curPass').value = '';
+    $('#newPass').value = '';
+    toast('密码已修改，其他设备已退出登录');
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#saveName').addEventListener('click', () => {
+  const name = $('#editName').value.trim();
+  if (!name) return toast('昵称不能为空', 'err');
+  const u = RT.user() || {};
+  u.name = name;
+  localStorage.setItem('rt_user', JSON.stringify(u));
+  displayName = name;
+  $('#acctName').textContent = name;
+  $('#infoName').textContent = name;
+  renderAvatar();
+  toast('昵称已保存');
+});
+
+const ADDR_KEY = 'rt_addresses';
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+));
+function addresses() {
+  try { return JSON.parse(localStorage.getItem(ADDR_KEY) || '[]'); } catch { return []; }
+}
+function renderAddresses() {
+  const list = addresses();
+  $('#addrList').innerHTML = list.length
+    ? list.map((a, i) => `
+      <div class="addr-item">
+        <div class="addr-meta"><b>${esc(a.name)}</b><span>${esc(a.phone)}</span></div>
+        <p>${esc(a.detail)}</p>
+        <button type="button" class="addr-del" data-i="${i}">删除</button>
+      </div>`).join('')
+    : '<p class="addr-empty">还没有收货地址</p>';
+}
+$('#addrAdd').addEventListener('click', () => {
+  const name = $('#addrName').value.trim();
+  const phone = $('#addrPhone').value.trim();
+  const detail = $('#addrDetail').value.trim();
+  if (!name) return toast('请填写收件人', 'err');
+  if (!/^1\d{10}$/.test(phone)) return toast('请填写 11 位手机号', 'err');
+  if (!detail) return toast('请填写详细地址', 'err');
+  const list = addresses();
+  list.push({ name, phone, detail });
+  localStorage.setItem(ADDR_KEY, JSON.stringify(list));
+  $('#addrName').value = '';
+  $('#addrPhone').value = '';
+  $('#addrDetail').value = '';
+  renderAddresses();
+  toast('收货地址已添加');
+});
+$('#addrList').addEventListener('click', (e) => {
+  const del = e.target.closest('.addr-del');
+  if (!del) return;
+  const list = addresses();
+  list.splice(Number(del.dataset.i), 1);
+  localStorage.setItem(ADDR_KEY, JSON.stringify(list));
+  renderAddresses();
+  toast('已删除该地址');
+});
+
+const STATUS = {
+  pending: ['待起租', 'status-pending'],
+  active: ['租赁中', 'status-active'],
+  returned: ['已归还', 'status-returned'],
+  cancelled: ['已取消', 'status-cancelled'],
+};
+const TRACK_LABEL = {
+  paid: '已支付', allocated: '已分仓', shipping: '运输中',
+  delivered: '已送达', returning: '归还中', completed: '已完成', exception: '异常',
+};
+const TABS = [
+  ['all', '全部'], ['pending', '待起租'], ['active', '租赁中'],
+  ['returned', '已归还'], ['cancelled', '已取消'],
+];
+
+function fmtTime(s) {
+  return new Date(s.replace(' ', 'T') + 'Z').toLocaleString('zh-CN', { hour12: false });
+}
+
+let orders = [];
+let filter = 'all';
+
+function actionsFor(status) {
+  if (status === 'pending') {
+    return '<button class="btn btn-sm" data-act="track">查看物流</button>'
+      + '<button class="btn btn-sm" data-act="renew">续租 7 天</button>'
+      + '<button class="btn btn-sm btn-danger" data-act="cancel">取消订单</button>';
+  }
+  if (status === 'active') {
+    return '<button class="btn btn-sm" data-act="track">查看物流</button>'
+      + '<button class="btn btn-sm" data-act="renew">续租 7 天</button>'
+      + '<button class="btn btn-sm btn-primary" data-act="return">确认归还</button>';
+  }
+  return '<button class="btn btn-sm" data-act="track">查看物流</button>';
+}
+
+function renderStats() {
+  const pending = orders.filter((o) => o.status === 'pending');
+  const active = orders.filter((o) => o.status === 'active');
+  const rent = orders
+    .filter((o) => o.status !== 'cancelled')
+    .reduce((s, o) => s + o.rent_total, 0);
+  const deposit = orders
+    .filter((o) => o.status === 'pending' || o.status === 'active')
+    .reduce((s, o) => s + o.deposit_total, 0);
+  const history = orders.filter((o) => o.status === 'returned' || o.status === 'cancelled').length;
+
+  $('#stats').innerHTML = `
+    <div class="stat hl">
+      <span>进行中</span>
+      <b>${pending.length + active.length}</b>
+      <em>待起租 ${pending.length} · 租赁中 ${active.length}</em>
+    </div>
+    <div class="stat">
+      <span>累计租金</span>
+      <b>${fmt(rent)}</b>
+      <em>不含已取消订单</em>
+    </div>
+    <div class="stat">
+      <span>可退押金</span>
+      <b>${fmt(deposit)}</b>
+      <em>归还验收后退回</em>
+    </div>
+    <div class="stat">
+      <span>历史订单</span>
+      <b>${history}</b>
+      <em>已归还 / 已取消</em>
+    </div>`;
+
+  $('#navOrderCount').textContent = orders.length;
+  $('#acctSummary').textContent = orders.length
+    ? `共 ${orders.length} 单 · 进行中 ${pending.length + active.length}`
+    : '';
+}
+
+// GitHub 式下划线标签页，带数量角标
+function renderTabs() {
+  const count = { all: orders.length };
+  Object.keys(STATUS).forEach((k) => { count[k] = orders.filter((o) => o.status === k).length; });
+  $('#seg').innerHTML = TABS.map(([key, label]) => {
+    const on = filter === key;
+    return `<button type="button" data-filter="${key}" class="${on ? 'active' : ''}"
+      role="tab" aria-selected="${on}">${label}<span class="cnt">${count[key] || 0}</span></button>`;
+  }).join('');
+}
+
+function card(o, idx) {
+  const [label, cls] = STATUS[o.status] || STATUS.pending;
+  const days = o.items.length ? Math.max(...o.items.map((i) => i.days)) : 0;
+  const end = o.items.length ? o.items[0].end_date : '';
+  return `
+    <div class="order-card" data-animate="${(idx % 3) + 1}" data-id="${o.id}" data-status="${o.status}">
+      <div class="order-top">
+        <div class="order-id">
+          <span class="status ${cls}">${label}</span>
+          <b>#${String(o.id).padStart(6, '0')}</b>
+          <time>${fmtTime(o.created_at)}</time>
+        </div>
+        <div class="order-total">
+          <span>应付合计</span>
+          <b>${fmt(o.rent_total + o.deposit_total)}</b>
+        </div>
+      </div>
+      <div class="order-items">
+        ${o.items.map((it) => `
+        <div class="order-item-row">
+          <img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy">
+          <div>
+            <div class="nm">${esc(it.name)}</div>
+            <div class="pd">${esc(it.start_date)} → ${esc(it.end_date)} · ${esc(it.days)} 天 · 押金 ${fmt(it.deposit)}</div>
+          </div>
+          <div class="amt">${fmt(it.subtotal)}</div>
+        </div>`).join('')}
+      </div>
+      <div class="order-foot">
+        <div class="order-meta">
+          <span>租金 ${fmt(o.rent_total)}</span>
+          <span>押金 ${fmt(o.deposit_total)}（可退）</span>
+          <span>最长 ${days} 天 · 最晚归还 ${end}</span>
+        </div>
+        <div class="order-actions">${actionsFor(o.status)}</div>
+      </div>
+      <div class="order-track" hidden></div>
+    </div>`;
+}
+
+function render() {
+  renderStats();
+  renderTabs();
+  const list = filter === 'all' ? orders : orders.filter((o) => o.status === filter);
+
+  if (!orders.length) {
+    $('#list').innerHTML = `
+      <div class="empty"><span class="glyph">◆</span>
+        <p style="margin-bottom:var(--space-6)">还没有订单</p>
+        <a class="btn btn-primary" href="search.html">去租第一件好物</a>
+      </div>`;
+    RT.observeReveals();
+    return;
+  }
+  if (!list.length) {
+    $('#list').innerHTML = `<div class="empty"><span class="glyph">◇</span>该状态下暂无订单</div>`;
+    RT.observeReveals();
+    return;
+  }
+  $('#list').innerHTML = list.map(card).join('');
+  RT.observeReveals();
+}
+
+function reload(msg) {
+  return api('/api/orders').then(({ items }) => {
+    orders = items;
+    render();
+    if (msg) toast(msg);
+  }).catch((e) => toast(e.message, 'err'));
+}
+
+async function toggleTrack(cardEl) {
+  const box = cardEl.querySelector('.order-track');
+  if (!box.hidden) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = '<p class="track-empty">加载中…</p>';
+  try {
+    const t = await api(`/api/orders/${cardEl.dataset.id}/tracking`);
+    const events = (t.events || []).slice().reverse();
+    box.innerHTML = `
+      <div class="track-head">
+        <b>物流进度</b>
+        <span>预计送达 · ${t.eta}</span>
+      </div>
+      ${events.length ? `<ol class="track">${events.map((e) => `
+        <li>
+          <i></i>
+          <div>
+            <b>${TRACK_LABEL[e.state] || e.state}</b>
+            <span>${e.text}</span>
+            <time>${fmtTime(e.at)}</time>
+          </div>
+        </li>`).join('')}</ol>`
+        : '<p class="track-empty">暂无物流轨迹</p>'}
+      <p class="track-note">演示用虚拟轨迹，后续接入真实承运商。</p>`;
+  } catch (e) {
+    box.innerHTML = `<p class="track-empty">${esc(e.message)}</p>`;
+  }
+}
+
+$('#seg').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-filter]');
+  if (!btn) return;
+  filter = btn.dataset.filter;
+  $('#seg').querySelectorAll('button').forEach((b) => {
+    const on = b === btn;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  render();
+});
+
+$('#list').addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-act]');
+  if (!btn) return;
+  const cardEl = btn.closest('.order-card');
+  const id = cardEl.dataset.id;
+  const act = btn.dataset.act;
+
+  if (act === 'track') return toggleTrack(cardEl);
+
+  btn.disabled = true;
+  try {
+    if (act === 'cancel') {
+      if (!confirm('确定取消这个订单？押金将全额退回。')) { btn.disabled = false; return; }
+      await api(`/api/orders/${id}/cancel`, { method: 'POST' });
+      await reload('订单已取消，押金将原路退回');
+    } else if (act === 'renew') {
+      const r = await api(`/api/orders/${id}/renew`, { method: 'POST', body: { days: 7 } });
+      await reload(`已续租 7 天，最晚归还 ${r.end_date}`);
+    } else if (act === 'return') {
+      if (!confirm('确认已归还商品？验收后押金 3 个工作日内退回。')) { btn.disabled = false; return; }
+      await api(`/api/orders/${id}/return`, { method: 'POST' });
+      await reload('已提交归还，押金将在验收后退回');
+    }
+  } catch (err) {
+    toast(err.message, 'err');
+    btn.disabled = false;
+  }
+});
+
+// ---- 我的收藏（与商品页共用 rt_favs） ----
+const FAV_KEY = 'rt_favs';
+function favs() {
+  try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; }
+}
+function renderFavs() {
+  const list = favs();
+  $('#navFavCount').textContent = list.length || '';
+  $('#favCount').textContent = list.length ? `共 ${list.length} 件` : '';
+  $('#favList').innerHTML = list.length
+    ? list.map((f) => `
+      <div class="fav-item">
+        <a class="fav-thumb" href="product.html?id=${f.id}">
+          <img src="${esc(f.image)}" alt="${esc(f.name)}" loading="lazy">
+        </a>
+        <div class="info">
+          <a class="nm" href="product.html?id=${f.id}">${esc(f.name)}</a>
+          <div class="pd">${esc(RT.catCn(f.category))} · ${fmt(f.daily_price)}/天 · 押金 ${fmt(f.deposit)}</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <a class="btn btn-sm" href="product.html?id=${f.id}">查看</a>
+          <button type="button" class="btn btn-sm" data-unfav="${f.id}">取消收藏</button>
+        </div>
+      </div>`).join('')
+    : `<div class="empty"><span class="glyph">♡</span>还没有收藏，看到喜欢的好物点「收藏」即可留存
+        <br><a class="btn btn-primary btn-sm" href="search.html" style="margin-top:var(--space-4)">去逛逛</a></div>`;
+}
+$('#favList').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-unfav]');
+  if (!btn) return;
+  const id = Number(btn.dataset.unfav);
+  localStorage.setItem(FAV_KEY, JSON.stringify(favs().filter((f) => f.id !== id)));
+  renderFavs();
+  toast('已取消收藏');
+});
+renderFavs();
+
+// ---- 左侧导航：切换高亮并滚动到对应区块 ----
+const navLinks = [...document.querySelectorAll('.acct-nav a')];
+navLinks.forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  navLinks.forEach((x) => x.classList.toggle('active', x === a));
+  const target = document.querySelector(a.getAttribute('href'));
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  try { history.replaceState(null, '', a.getAttribute('href')); } catch { /* 忽略 */ }
+}));
+
+reload();
+})();
+</script>
+
+
+</body></html>

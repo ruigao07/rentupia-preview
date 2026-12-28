@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>确认订单 · RENTUPIA</title>
+    <meta name="description" content="确认租赁订单与收货信息，提交后即可查看物流与归还进度。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RENTUPIA">
+    <meta property="og:title" content="确认订单 · RENTUPIA">
+    <meta property="og:description" content="确认租赁订单与收货信息，提交后即可查看物流与归还进度。">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- @site-meta -->
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F5F7">
+</head>
+<body>
+<div id="nav"></div>
+
+<main class="page">
+  <div class="container" style="padding-bottom:var(--section-md)">
+    <div class="page-head" data-animate>
+      <span class="eyebrow">Checkout</span>
+      <h1>确认订单</h1>
+    </div>
+    <div id="view"></div>
+  </div>
+</main>
+
+<div id="footer"></div>
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/app.js"></script>
+<script>
+const { $, esc, imgSrcset, fmt, daysBetween, api, cart, toast, renderNav, renderFooter, requireAuth, user, observeReveals } = RT;
+renderNav('cart');
+renderFooter();
+if (!requireAuth()) throw new Error('redirect');
+
+function savedAddresses() {
+  try { return JSON.parse(localStorage.getItem('rt_addresses') || '[]'); } catch { return []; }
+}
+
+function render() {
+  const items = cart.all();
+  if (!items.length) {
+    $('#view').innerHTML = `<div class="state-box"><span class="glyph">◆</span><p>清单为空</p><a class="btn btn-sm" href="search.html">去逛逛</a></div>`;
+    observeReveals();
+    return;
+  }
+  let rent = 0, deposit = 0;
+  const rows = items.map((it) => {
+    const days = Math.max(1, daysBetween(it.start, it.end));
+    const sub = days * it.daily_price;
+    rent += sub; deposit += it.deposit;
+    return `
+      <div class="order-item-row">
+        <img src="${esc(it.image)}" srcset="${esc(imgSrcset(it.image))}" sizes="120px" alt="${esc(it.name)}">
+        <div>
+          <div class="nm">${esc(it.name)}</div>
+          <div class="pd">${esc(it.start)} → ${esc(it.end)} · ${days} 天</div>
+        </div>
+        <div class="amt">${fmt(sub)}</div>
+      </div>`;
+  }).join('');
+  const u = user() || {};
+  const addrs = savedAddresses();
+
+  $('#view').innerHTML = `
+    <div class="cart-layout">
+      <div data-animate>
+        <div class="panel" style="margin-bottom:var(--space-6)">
+          <h3 class="serif" style="margin-bottom:var(--space-4)">租赁明细</h3>
+          ${rows}
+          <div class="summary-row grand"><span>合计（租金 ${fmt(rent)} + 押金 ${fmt(deposit)}）</span><b>${fmt(rent + deposit)}</b></div>
+        </div>
+        <div class="panel">
+          <h3 class="serif" style="margin-bottom:var(--space-4)">收货信息</h3>
+          ${addrs.length ? `<div class="field">
+            <label>使用已保存地址</label>
+            <select id="addrPick">
+              <option value="">手动填写</option>
+              ${addrs.map((a, i) => `<option value="${i}">${esc(a.name)} · ${esc(a.phone)} · ${esc(a.detail)}</option>`).join('')}
+            </select>
+          </div>` : ''}
+          <div class="field-row">
+            <div class="field"><label>联系人</label><input id="cName" value="${esc(u.name || '')}" placeholder="姓名" maxlength="30"></div>
+            <div class="field"><label>手机号</label><input id="cPhone" placeholder="用于配送联络" inputmode="numeric" maxlength="11"></div>
+          </div>
+          <div class="field"><label>收货地址</label><input id="cAddr" placeholder="省 / 市 / 区 / 详细地址" maxlength="120"></div>
+        </div>
+      </div>
+      <div class="panel" data-animate="2" style="position:sticky;top:96px">
+        <h3 class="serif" style="margin-bottom:var(--space-4)">确认并提交</h3>
+        <p class="small muted" style="margin-bottom:var(--space-6)">
+          提交后我们将在 2 小时内与你核对档期。支付环节为演示流程，不产生真实扣款。</p>
+        <button class="btn btn-primary btn-lg btn-block" id="submitBtn">提交订单 · ${fmt(rent + deposit)}</button>
+      </div>
+    </div>`;
+  observeReveals();
+
+  const pick = $('#addrPick');
+  if (pick) {
+    pick.addEventListener('change', () => {
+      if (!pick.value) return;
+      const a = addrs[Number(pick.value)];
+      if (!a) return;
+      $('#cName').value = a.name;
+      $('#cPhone').value = a.phone;
+      $('#cAddr').value = a.detail;
+    });
+  }
+
+  $('#submitBtn').addEventListener('click', submit);
+}
+
+async function submit() {
+  const contact = {
+    name: $('#cName').value.trim(),
+    phone: $('#cPhone').value.trim(),
+    address: $('#cAddr').value.trim(),
+  };
+  if (!contact.name) return toast('请填写联系人', 'err');
+  if (!/^1\d{10}$/.test(contact.phone)) return toast('请填写 11 位手机号', 'err');
+  if (!contact.address) return toast('请填写收货地址，或选择已保存地址', 'err');
+  const items = cart.all().map(it => ({ product_id: it.product_id, start: it.start, end: it.end }));
+  const btn = $('#submitBtn');
+  btn.disabled = true; btn.textContent = '提交中…';
+  try {
+    const order = await api('/api/orders', { method: 'POST', body: { items, contact } });
+    cart.clear();
+    $('#view').innerHTML = `
+      <div class="panel" style="text-align:center;padding:var(--section-md) var(--space-8)">
+        <div class="success-mark">✓</div>
+        <h2 class="serif" style="font-size:var(--text-2xl);margin-bottom:var(--space-3)">订单已提交</h2>
+        <p class="muted" style="margin-bottom:var(--space-2)">订单号 <span class="serif-i" style="color:var(--gold)">#${String(order.id).padStart(6, '0')}</span></p>
+        <p class="muted" style="margin-bottom:var(--space-8)">我们将在 2 小时内与你核对档期与配送细节。</p>
+        <div style="display:flex;gap:var(--space-4);justify-content:center">
+          <a class="btn btn-primary" href="orders.html">查看我的订单</a>
+          <a class="btn btn-ghost" href="search.html">继续逛逛</a>
+        </div>
+      </div>`;
+  } catch (e) {
+    toast(e.message, 'err');
+    btn.disabled = false; btn.textContent = '重新提交';
+  }
+}
+
+render();
+</script>
+</body>
+</html>

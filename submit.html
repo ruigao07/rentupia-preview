@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>提交好物 · RENTUPIA</title>
+    <meta name="description" content="提交你的好物给 Rentupia，审核通过后即可上架出租。">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RENTUPIA">
+    <meta property="og:title" content="提交好物 · RENTUPIA">
+    <meta property="og:description" content="提交你的好物给 Rentupia，审核通过后即可上架出租。">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- @site-meta -->
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#F5F5F7">
+</head>
+<body>
+<div id="nav"></div>
+
+<main class="page">
+  <div class="container doc-container">
+    <div class="page-head">
+      <span class="eyebrow">Contributor</span>
+      <h1>提交好物</h1>
+      <p class="desc">填写基本信息即可进入审核，1 个工作日内会收到上架建议。</p>
+    </div>
+
+    <div class="form-card" data-animate>
+      <form id="submitForm">
+        <div class="field">
+          <label>商品名称</label>
+          <input id="pName" placeholder="例如：特斯拉 Model 3 长续航版" maxlength="60">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>分类</label>
+            <select id="pCat">
+              <option value="Vehicle">出行载具 · Vehicle</option>
+              <option value="Luxury">奢侈品 · Luxury</option>
+              <option value="Cloths">服装首饰 · Cloths</option>
+              <option value="Devices">数码设备 · Devices</option>
+              <option value="House">功能场地 · House</option>
+              <option value="Data">问卷数据 · Data</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>所在城市</label>
+            <input id="pCity" placeholder="例如：上海" maxlength="30">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>日租金（元）</label>
+            <input id="pPrice" type="number" min="1" step="1" placeholder="300">
+          </div>
+          <div class="field">
+            <label>押金（元）</label>
+            <input id="pDeposit" type="number" min="0" step="1" placeholder="2000">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>可租开始日期</label>
+            <input id="pStart" type="date">
+          </div>
+          <div class="field">
+            <label>可租结束日期</label>
+            <input id="pEnd" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label>成色与说明</label>
+          <textarea id="pDesc" rows="4" maxlength="300" placeholder="购买时间、使用频率、配件是否齐全、有无瑕疵…"></textarea>
+        </div>
+        <div class="field">
+          <label>实拍图链接</label>
+          <input id="pImg" placeholder="https://…（可留空，审核时补充）" maxlength="200">
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">提交审核</button>
+          <span class="muted small">演示环境：提交记录保存在本机浏览器</span>
+        </div>
+      </form>
+      <div id="submitDone" class="state-box" hidden>
+        <span class="glyph">✓</span>
+        <p><b>已提交审核</b></p>
+        <p class="small muted">审核结果会在 1 个工作日内通过站内消息通知你。</p>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button type="button" class="btn btn-primary btn-sm" id="againBtn">再提交一件</button>
+          <a class="btn btn-sm" href="messages.html">查看消息</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card" id="mySubs" style="margin-top:var(--space-6)" hidden data-animate>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4)">
+        <h3 class="serif" style="margin:0">我的提交</h3>
+        <button type="button" class="btn btn-sm" id="clearSubs">清空记录</button>
+      </div>
+      <div id="subsList"></div>
+    </div>
+
+    <div class="doc" style="border-top:none;padding-top:var(--space-6)">
+      <p>提交前请确认物品权属清晰，不属于违禁品或抵押物。审核标准与费率详见<a href="owner.html">成为租主</a>。</p>
+    </div>
+  </div>
+</main>
+
+<div id="footer"></div>
+<script src="js/config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/mock-api.js"></script>
+<script src="js/app.js"></script>
+<script>
+  (function () {
+    const { $, toast, renderNav, renderFooter } = RT;
+    renderNav('submit');
+    renderFooter();
+    RT.observeReveals();
+
+    const KEY = 'rt_submissions';
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    ));
+
+    function readSubs() {
+      try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
+    }
+    function writeSubs(list) {
+      localStorage.setItem(KEY, JSON.stringify(list.slice(0, 50)));
+    }
+
+    function renderSubs() {
+      const list = readSubs();
+      const box = $('#mySubs');
+      if (!list.length) { box.hidden = true; return; }
+      box.hidden = false;
+      $('#subsList').innerHTML = list.map((s, i) => `
+        <div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)">
+          <div style="min-width:0">
+            <b style="font-size:13px">${esc(s.name)}</b>
+            <div class="small muted" style="margin-top:4px">
+              ${esc(RT.catCn(s.category))} · ${esc(s.city || '城市待补')} · ${RT.fmt(s.daily_price)}/天 · 押金 ${RT.fmt(s.deposit)}
+            </div>
+            <div class="small muted" style="margin-top:2px">${s.start || '随时'} → ${s.end || '随时'} · 提交于 ${new Date(s.at).toLocaleString('zh-CN')}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+            <span class="tag">审核中</span>
+            <button type="button" class="btn btn-sm" data-del="${i}">删除</button>
+          </div>
+        </div>`).join('');
+    }
+
+    $('#subsList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-del]');
+      if (!btn) return;
+      const list = readSubs();
+      list.splice(Number(btn.dataset.del), 1);
+      writeSubs(list);
+      renderSubs();
+      toast('已删除该条提交记录');
+    });
+
+    $('#clearSubs').addEventListener('click', () => {
+      if (!window.confirm('确定清空全部提交记录？')) return;
+      writeSubs([]);
+      renderSubs();
+      toast('提交记录已清空');
+    });
+
+    $('#againBtn').addEventListener('click', () => {
+      $('#submitDone').hidden = true;
+      $('#submitForm').hidden = false;
+      $('#pName').focus();
+    });
+
+    $('#submitForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = $('#pName').value.trim();
+      const price = Number($('#pPrice').value);
+      const deposit = Number($('#pDeposit').value);
+      if (!name) return toast('请填写商品名称', 'err');
+      if (!price || price <= 0) return toast('请填写有效的日租金', 'err');
+      if (deposit < 0) return toast('押金不能为负数', 'err');
+      const start = $('#pStart').value;
+      const end = $('#pEnd').value;
+      if (start && end && end < start) return toast('结束日期不能早于开始日期', 'err');
+
+      try {
+        const list = readSubs();
+        list.unshift({
+          name,
+          category: $('#pCat').value,
+          city: $('#pCity').value.trim(),
+          daily_price: price,
+          deposit,
+          start,
+          end,
+          desc: $('#pDesc').value.trim(),
+          image: $('#pImg').value.trim(),
+          at: new Date().toISOString(),
+        });
+        writeSubs(list);
+      } catch { /* 忽略存储异常 */ }
+
+      $('#submitForm').reset();
+      $('#submitForm').hidden = true;
+      $('#submitDone').hidden = false;
+      renderSubs();
+      toast('已提交，审核结果将在 1 个工作日内通知');
+    });
+
+    renderSubs();
+  })();
+</script>
+</body>
+</html>
